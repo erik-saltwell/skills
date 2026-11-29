@@ -8,7 +8,7 @@ agent=all
 category=
 
 usage() {
-    echo "Usage: $0 [--agent all|claude|codex|gemini] [--category NAME]"
+    echo "Usage: $0 [--agent all|claude|codex|gemini|antigravity] [--category NAME]"
 }
 
 while [[ $# -gt 0 ]]; do
@@ -24,8 +24,8 @@ while [[ $# -gt 0 ]]; do
 done
 
 case "$agent" in
-    all) agents=(claude codex gemini) ;;
-    claude|codex|gemini) agents=("$agent") ;;
+    all) agents=(claude codex gemini antigravity) ;;
+    claude|codex|gemini|antigravity) agents=("$agent") ;;
     *) usage >&2; exit 1 ;;
 esac
 if [[ -n "$category" ]]; then
@@ -43,6 +43,7 @@ shared_installed=false
 for selected_agent in "${agents[@]}"; do
     case "$selected_agent" in
         claude) destination="$INSTALL_ROOT/.claude/skills" ;;
+        antigravity) destination="$INSTALL_ROOT/.gemini/config/skills" ;;
         codex|gemini)
             if [[ "$shared_installed" == true ]]; then
                 echo "$selected_agent uses the shared skills already installed."

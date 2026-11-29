@@ -1,6 +1,6 @@
 # Skills
 
-Shared skills for Claude Code, Codex, and Gemini CLI.
+Shared skills for Claude Code, Codex, Gemini CLI, and Antigravity.
 
 ## Structure
 
@@ -24,8 +24,9 @@ cd skills
 ./scripts/install.sh
 ```
 
-The installer links skills into `~/.claude/skills` and `~/.agents/skills`
-(shared by Codex and Gemini CLI, avoiding duplicate discovery). Selecting either
+By default, the installer links skills into `~/.claude/skills`, `~/.agents/skills`
+(shared by Codex and Gemini CLI, avoiding duplicate discovery), and
+`~/.gemini/config/skills` (Antigravity's global location). Selecting either
 Codex or Gemini installs to their shared location. It preserves existing files, directories, and symlinks
 owned outside this repository. The source grouping is flattened at installation,
 so skill names must be unique across groups.
@@ -35,14 +36,16 @@ Install just one group or agent:
 ```bash
 ./scripts/install.sh --category engineering
 ./scripts/install.sh --agent codex --category engineering
+./scripts/install.sh --agent antigravity
 ```
 
 Set `SKILLS_INSTALL_ROOT` to a separate directory to smoke-check installation
 without touching your personal skill directories.
 
 Installation locations follow the official [Claude Code](https://code.claude.com/docs/en/skills),
-[Codex](https://learn.chatgpt.com/docs/build-skills), and
-[Gemini CLI](https://geminicli.com/docs/cli/skills/) documentation.
+[Codex](https://learn.chatgpt.com/docs/build-skills),
+[Gemini CLI](https://geminicli.com/docs/cli/skills/), and
+[Antigravity](https://antigravity.google/docs/skills) documentation.
 
 ## Engineering workflow
 
@@ -92,6 +95,9 @@ and a complete demo workflow.
 ```bash
 ./scripts/update.sh
 ```
+
+Updates install skills for all four agents by default, including Antigravity.
+Both scripts accept the same `--agent` and `--category` filters.
 
 ## Adding a skill
 
