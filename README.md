@@ -13,7 +13,7 @@ skills/
   util/              # documentation and skill creation
 scripts/
   install.sh         # one-time setup per machine
-  update.sh          # pull latest + install and clean up repository links
+  update.sh          # pull latest + refresh copies and remove retired skills
 ```
 
 ## Bootstrap a new machine
@@ -24,12 +24,21 @@ cd skills
 ./scripts/install.sh
 ```
 
-By default, the installer links skills into `~/.claude/skills`, `~/.agents/skills`
+By default, the installer copies skills into `~/.claude/skills`, `~/.agents/skills`
 (shared by Codex and Gemini CLI, avoiding duplicate discovery), and
 `~/.gemini/config/skills` (Antigravity's global location). Selecting either
-Codex or Gemini installs to their shared location. It preserves existing files, directories, and symlinks
-owned outside this repository. The source grouping is flattened at installation,
+Codex or Gemini installs to their shared location. Copies contain the full skill folder,
+including supporting files, with source symlinks resolved so clients do not need
+symlink access. Existing symlinks into this repository are migrated to copies.
+It preserves existing files, directories, and symlinks owned outside this repository.
+The source grouping is flattened at installation,
 so skill names must be unique across groups.
+
+Installed copies contain a `.skills-install-source` ownership marker. Repeat installs
+replace managed folders completely, removing obsolete files; retired skills are
+removed within the selected category or across categories for an unfiltered install.
+Edit skills in this repository and rerun `install.sh` to deploy changes. Edits made
+directly to managed installed copies are overwritten on the next install.
 
 Install just one group or agent:
 

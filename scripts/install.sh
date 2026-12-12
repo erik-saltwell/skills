@@ -40,6 +40,9 @@ fi
 installed=0
 skipped=0
 shared_installed=false
+marker=.skills-install-source
+staging=
+trap '[[ -z "$staging" ]] || rm -rf -- "$staging"' EXIT
 for selected_agent in "${agents[@]}"; do
     case "$selected_agent" in
         claude) destination="$INSTALL_ROOT/.claude/skills" ;;
@@ -61,20 +64,33 @@ for selected_agent in "${agents[@]}"; do
             skill_dir="${skill_dir%/}"
             skill_name="$(basename "$skill_dir")"
             target="$destination/$skill_name"
+            owned=false
             if [[ -L "$target" ]] && [[ "$(readlink "$target")" == "$SKILLS_SRC/"* ]]; then
-                ln -sfn "$skill_dir" "$target"
-            elif [[ -e "$target" || -L "$target" ]]; then
+                owned=true
+            elif [[ -d "$target" && ! -L "$target" && -f "$target/$marker" ]] &&
+                 [[ "$(cat "$target/$marker")" == "$SKILLS_SRC/"* ]]; then
+                owned=true
+            fi
+            if [[ "$owned" == false && ( -e "$target" || -L "$target" ) ]]; then
                 echo "  SKIP $skill_name: preserving existing entry at $target"
                 skipped=$((skipped + 1))
                 continue
-            else
-                ln -s "$skill_dir" "$target"
             fi
+            # Build a complete copy before replacing the previous installation.
+            # Dereference source links so clients need no symlink access.
+            staging="$(mktemp -d "$destination/.skills-install.XXXXXX")"
+            cp -RL "$skill_dir/." "$staging/"
+            printf '%s\n' "$skill_dir" > "$staging/$marker"
+            if [[ "$owned" == true ]]; then
+                rm -rf -- "$target"
+            fi
+            mv -- "$staging" "$target"
+            staging=
             installed=$((installed + 1))
         done
     done
 
-    # Only remove broken links owned by this repository and selected category.
+    # Only clean up entries owned by this repository and selected category.
     cleanup_prefix="$SKILLS_SRC/"
     [[ -z "$category" ]] || cleanup_prefix="$SKILLS_SRC/$category/"
     for link in "$destination"/*; do
@@ -84,8 +100,14 @@ for selected_agent in "${agents[@]}"; do
                 echo "  Removing broken repository link: $link"
                 rm "$link"
             fi
+        elif [[ -d "$link" && ! -L "$link" && -f "$link/$marker" ]]; then
+            source_dir="$(cat "$link/$marker")"
+            if [[ "$source_dir" == "$cleanup_prefix"* && ! -f "$source_dir/SKILL.md" ]]; then
+                echo "  Removing retired repository skill: $link"
+                rm -rf -- "$link"
+            fi
         fi
     done
 done
 
-echo "Done. $installed link(s) installed, $skipped existing entries preserved."
+echo "Done. $installed skill copy/copies installed, $skipped existing entries preserved."
