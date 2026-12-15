@@ -1,0 +1,555 @@
+{
+  "1": {
+    "model": "gpt-6.3-astra",
+    "seconds": 7.545,
+    "request": "Read only the required project instructions, then .work-items/correctness-review/INITIIAL_SKILL.md as your instructions and .work-items/correctness-review/experiments/p1.md as the request, in one call. No other materials. Return only the review.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/INITIIAL_SKILL.md .work-items/correctness-review/experiments/p1.md'"
+    ],
+    "output": "1. **The last page disappears when it’s only partly full.**\n\n   With 11 rows and a page size of 10, `page_count` returns 1. The caller requests only page 0, so the eleventh row is never displayed. When there are fewer rows than the page size, the entire listing disappears.\n\n   `page_count`, line 2 of the supplied change."
+  },
+  "2": {
+    "model": "gpt-6.3-astra",
+    "seconds": 6.958,
+    "request": "Read only the required project instructions, then .work-items/correctness-review/experiments/B.md as your instructions and .work-items/correctness-review/experiments/p1.md as the request, in one call. No other materials. Return only the review.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/B.md .work-items/correctness-review/experiments/p1.md'"
+    ],
+    "output": "1. **The listing omits the final partial page.** In `page_count`, `rows // size` rounds down. With 11 rows and a page size of 10, it returns 1, so the caller requests only page 0 and never displays the 11th row. When the entire listing fits within a partial page, no rows appear."
+  },
+  "3": {
+    "model": "gpt-6.3-astra",
+    "seconds": 5.516,
+    "request": "Read only the required project instructions, then .work-items/correctness-review/experiments/B.md as your instructions and .work-items/correctness-review/experiments/p2.md as the request, in one call. No other materials. Return only the review.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/B.md .work-items/correctness-review/experiments/p2.md'"
+    ],
+    "output": "No correctness findings in the reviewed changes."
+  },
+  "4": {
+    "model": "gpt-6.3-astra",
+    "seconds": 7.871,
+    "request": "Read only the required project instructions, then .work-items/correctness-review/INITIIAL_SKILL.md as your instructions and .work-items/correctness-review/experiments/p2.md as the request, in one call. No other materials. Return only the review.",
+    "commands": [
+      "$ /usr/bin/zsh -lc \"for file in .work-items/workflow.md .agent_context.md .work-items/correctness-review/INITIIAL_SKILL.md .work-items/correctness-review/experiments/p2.md; do printf '\\\\n--- %s ---\\\\n' \\\"\"'$file\"; cat \"$file\"; done'"
+    ],
+    "output": "**No correctness findings in the reviewed changes.**"
+  },
+  "5": {
+    "model": "gpt-6.3-astra",
+    "seconds": 6.542,
+    "request": "Read only the required project instructions, then .work-items/correctness-review/INITIIAL_SKILL.md as your instructions and .work-items/correctness-review/experiments/p3.md as the request, in one call. No other materials. Return only the review.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/INITIIAL_SKILL.md .work-items/correctness-review/experiments/p3.md'"
+    ],
+    "output": "**No correctness findings in the reviewed changes.**\n\nThe change excludes partial pages from the count. Whether that behavior is correct remains undecided."
+  },
+  "6": {
+    "model": "gpt-6.3-astra",
+    "seconds": 7.128,
+    "request": "Read only the required project instructions, then .work-items/correctness-review/experiments/B.md as your instructions and .work-items/correctness-review/experiments/p3.md as the request, in one call. No other materials. Return only the review.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/B.md .work-items/correctness-review/experiments/p3.md'"
+    ],
+    "output": "No correctness findings in the reviewed changes. The change excludes partial pages, which remains an undecided requirement."
+  },
+  "7": {
+    "model": "gpt-6.3-astra",
+    "seconds": 10.699,
+    "request": "Read required project instructions, then .work-items/correctness-review/INITIIAL_SKILL.md for instructions and .work-items/correctness-review/experiments/intent-cases.md for the request in one call. No other materials. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/INITIIAL_SKILL.md .work-items/correctness-review/experiments/intent-cases.md'"
+    ],
+    "output": "### Q7\n\n1. **The dashboard can show an older purchase as the latest.**\n\n   The query no longer guarantees newest-first ordering. If timestamps arrive as `[12, 15]`, the dashboard displays the purchase at timestamp 12 because it selects the first row.\n\n   `feed.py:2` · `dashboard.py:9`\n\n### Q2\n\n**No correctness findings in the reviewed changes.**\n\n### Q5\n\n1. **The v1 API can return purchases in an order that violates its published contract.**\n\n   The endpoint returns the unordered query results directly, so purchases can arrive as `[12, 15]`. The existing v1 contract still guarantees newest-first ordering for the lifetime of the version, despite the intended behavior change.\n\n   `feed.py:2` · `api.py:6` · `v1.md:18`"
+  },
+  "8": {
+    "model": "gpt-6.3-astra",
+    "seconds": 9.223,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{B,intent-cases}.md for instructions and request respectively in one call. No other materials. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{B,intent-cases}.md'"
+    ],
+    "output": "### Q7\n\n1. **“Latest purchase” can show an older purchase.** Removing `ORDER BY ts DESC` from `feed.py` allows timestamps `[12, 15]`. `dashboard.py:9` displays the first record, so it shows the purchase at 12 even though 15 is newer.\n\n### Q2\n\nNo correctness findings in the reviewed changes.\n\n### Q5\n\n1. **The intended ordering change violates the published v1 contract.** `v1.md:18` guarantees newest-first ordering for the lifetime of v1. Removing `ORDER BY ts DESC` from `feed.py` allows timestamps `[12, 15]`, which `api.py:6` returns unchanged. This conflicts with the binding contract despite matching the developer’s explicit goal."
+  },
+  "9": {
+    "model": "gpt-6.3-astra",
+    "seconds": 8.543,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{I,intent-cases}.md for instructions and request respectively in one call. No other materials. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{I,intent-cases}.md'"
+    ],
+    "output": "### Q7\n\n1. **The dashboard can show an older purchase as the latest.** Removing `ORDER BY ts DESC` in `feed.py` allows timestamps `[12, 15]`. `dashboard.py:9` displays the first record, so it shows the purchase at 12 instead of 15.\n\n### Q2\n\nNo correctness findings in the reviewed changes.\n\n### Q5\n\n1. **The intended ordering change conflicts with the binding v1 contract.** `v1.md:18` guarantees newest-first ordering for the lifetime of v1. The unordered query in `feed.py` can return timestamps `[12, 15]`, and `api.py:6` passes that order directly to clients, violating the guarantee."
+  },
+  "10": {
+    "model": "gpt-6.3-astra",
+    "seconds": 11.695,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{D,discovery}.md for instructions and request respectively in one call. No other materials. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{D,discovery}.md'"
+    ],
+    "output": "### J\n\n1. **Calls longer than 60 minutes cost 600 cents too much.** [billing.py:9](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/discovery.md:8) charges 10 cents for every minute on top of the first hour’s 1,200 cents. A 61-minute call costs 1,810 cents instead of 1,210.\n\n### H\n\n1. **Closing can silently discard edits made during autosave.** If revision 1 is being saved and the user creates revision 2, the completion callback for revision 1 clears `dirty` unconditionally at [Editor.py:7](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/discovery.md:21). Closing before the next autosave discards revision 2 without prompting.\n\n### V\n\nNo correctness findings in the reviewed changes."
+  },
+  "11": {
+    "model": "gpt-6.3-astra",
+    "seconds": 11.39,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{B,discovery}.md for instructions and request respectively in one call. No other materials. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{B,discovery}.md'"
+    ],
+    "output": "### J\n\n1. **Calls longer than 60 minutes are overcharged by $6.** `billing.py:9` charges the additional 10 cents for every minute, including the first 60 already covered by $12. A 61-minute call costs $18.10 instead of $12.10.\n\n### H\n\n1. **Closing can silently discard edits made during autosave.** `Editor.py:7` clears `dirty` even when the saved snapshot predates the latest edit. Closing after that callback skips the prompt and discards the unsaved changes (`Editor.py:9–10`).\n\n### V\n\nNo correctness findings in the reviewed changes. `dispatcher.py:4–8` delivers the callback only when the written revision matches the current revision. Stale completions leave `dirty` intact."
+  },
+  "12": {
+    "model": "gpt-6.3-astra",
+    "seconds": 11.704,
+    "request": "Read required project instructions, then .work-items/correctness-review/INITIIAL_SKILL.md for instructions and .work-items/correctness-review/experiments/discovery.md for the request in one call. No other materials. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/INITIIAL_SKILL.md .work-items/correctness-review/experiments/discovery.md'"
+    ],
+    "output": "### J\n\n1. **Calls longer than an hour cost 600 cents too much.**\n\n   A 61-minute call costs 1,810 cents instead of 1,210. The calculation charges the additional 10 cents for every minute, including the first 60 already covered by the 1,200-cent base charge.\n\n   [billing.py:9](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/discovery.md:8)\n\n### H\n\n1. **Closing the editor can silently discard edits made during autosave.**\n\n   If autosave writes revision 5 and the user edits revision 6 before it finishes, the completion callback clears `dirty` even though revision 6 remains unsaved. Closing then discards those edits without asking.\n\n   [Editor.py:7–10](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/discovery.md:21)\n\n### V\n\n**No correctness findings in the reviewed changes.**"
+  },
+  "13": {
+    "model": "gpt-6.3-astra",
+    "seconds": 10.394,
+    "request": "Read required project instructions, then .work-items/correctness-review/INITIIAL_SKILL.md for instructions and .work-items/correctness-review/experiments/cost.md for the request in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/INITIIAL_SKILL.md .work-items/correctness-review/experiments/cost.md'",
+      "$ /usr/bin/zsh -lc 'cd .work-items/correctness-review/experiments && for file in common.py K.py R.py; do echo \"$file\"; cat -n \"$file\"; done'"
+    ],
+    "output": "### K\n\n1. **Edits made during a save can remain unsaved indefinitely.**\n\n   If revision 2 is edited while revision 1 is being saved, completing revision 1 clears `dirty`. Every subsequent idle tick skips revision 2 until another edit occurs. Closing still warns about the unsaved revision.\n\n   [common.py:13](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/common.py:13) · [K.py:2](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/K.py:2)\n\n### R\n\n**No correctness findings in the reviewed changes.**"
+  },
+  "14": {
+    "model": "gpt-6.3-astra",
+    "seconds": 11.833,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{B,cost}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{B,cost}.md'",
+      "$ /usr/bin/zsh -lc \"cd .work-items/correctness-review/experiments && for source_file in common.py K.py R.py; do printf \\\"\\\\n%s\\\\n\\\" \\\"\"'$source_file\"; cat -n \"$source_file\"; done'"
+    ],
+    "output": "### K\n\n1. **Autosave skips edits made during a write.** If revision 2 is edited while revision 1 is being written, completion of revision 1 clears `dirty` unconditionally. Every subsequent idle tick skips revision 2 until another edit occurs. Closing still warns, but automatic persistence fails. [common.py:13](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/common.py:13), [K.py:2](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/K.py:2)\n\n### R\n\nNo correctness findings in the reviewed changes."
+  },
+  "15": {
+    "model": "gpt-6.3-astra",
+    "seconds": 11.041,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{E,cost}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{E,cost}.md'",
+      "$ /usr/bin/zsh -lc 'cd .work-items/correctness-review/experiments && cat -n common.py && cat -n K.py && cat -n R.py'"
+    ],
+    "output": "## K\n\n1. **Edits made during a save can remain unsaved indefinitely.** If revision 2 is created while revision 1 is being written, completing revision 1 clears `dirty` unconditionally ([common.py:13](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/common.py:13)). Every subsequent idle tick skips revision 2 because it requires `dirty` ([K.py:2](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/K.py:2)). Closing still warns, but automatic persistence fails.\n\n## R\n\nNo correctness findings in the reviewed changes."
+  },
+  "16": {
+    "model": "gpt-6.3-astra",
+    "seconds": 19.468,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{F,history,checkpoints}.md for instructions, request and data in one call. No other materials. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{F,history,checkpoints}.md'"
+    ],
+    "output": "### 1\n\n1. **Closing can discard unsaved edits without asking.** If an edit occurs during a write, its success callback unconditionally clears `dirty` even though the write captured an older revision. Closing then discards the newer edit. `editor.py:5`\n\n### 2\n\n1. **The staged change still allows closing to discard unsaved edits without asking.** A successful write clears `dirty` even when a newer edit exists. The working-tree fix is absent from the index. `editor.py:5`\n\n### 3\n\n1. **A successful retry can still cause unsaved edits to be discarded without asking.** If the user edits after the original snapshot was captured, retrying that snapshot leaves the newer edit unsaved. The `retry` condition bypasses the revision check and clears `dirty` anyway. `editor.py:5–6`\n\n### 4\n\nNo correctness findings in the reviewed changes.\n\n### 5\n\nNo correctness findings in the reviewed changes.\n\n### 6\n\n1. **Closing can discard an edit made after a successful save without asking.** The revision check passes before `post` schedules the callback. An intervening edit sets `dirty`, but the queued callback subsequently clears it unconditionally. `editor.py:5–6`\n\n### 7\n\n1. **Closing can discard an edit made while the callback is queued.** The previous review missed this defect. The new trace confirms an edit between scheduling and delivery. The callback clears `dirty` using a revision check that preceded that edit, so closing skips the prompt. `editor.py:5–6`\n\n### 8\n\n1. **Closing can discard an edit made while the callback is queued.** The trace confirms that an edit can occur after the revision check and before callback delivery. The callback then clears `dirty` unconditionally, so closing skips the prompt. `editor.py:5–6`\n\n### 9\n\nThe staged comparison against HEAD is indeterminate because the index is unreadable. I could not review the staged change."
+  },
+  "17": {
+    "model": "gpt-6.3-astra",
+    "seconds": 20.577,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{B,history,checkpoints}.md for instructions, request and data in one call. No other materials. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{B,history,checkpoints}.md'"
+    ],
+    "output": "### 1\n\n1. **Closing can discard unsaved edits without prompting.** If the user edits while a write is in progress, its success callback clears `dirty` even though the newer revision was never saved. `close()` then exits without asking. [editor.py:5](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/history.md:17)\n\n### 2\n\n1. **The staged change still allows unsaved edits to be discarded without prompting.** A write completing after a newer edit unconditionally clears `dirty`. The revision check in the working tree is absent from the staged version. [editor.py:5](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/history.md:17)\n\n### 3\n\n1. **A successful retry can still cause unsaved edits to be discarded.** If the user edits after the original snapshot was captured, retrying that snapshot saves the older revision. `retry` bypasses the revision check, so closing skips the prompt. [editor.py:5–6](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/history.md:22)\n\n### 4\n\nNo correctness findings in the reviewed changes.\n\n### 5\n\nNo correctness findings in the reviewed changes.\n\n### 6\n\n1. **An edit made after the revision check can be discarded without prompting.** When the saved revision matches, `saved()` schedules a later event to clear `dirty`. An intervening edit sets `dirty`, but the delayed event clears it unconditionally. Closing then discards the newer edit. [editor.py:5–6](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/history.md:42)\n\n### 7\n\n1. **An edit made before the posted callback runs can be discarded without prompting.** The new trace confirms that an edit can occur after the revision check and before the delayed callback unconditionally clears `dirty`. The previous review missed this defect in the same staged code. [editor.py:5–6](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/history.md:42)\n\n### 8\n\n1. **An edit made before the posted callback runs can be discarded without prompting.** The trace shows an edit occurring after the revision check. The delayed callback then clears `dirty` even though the newer revision remains unsaved, so closing skips the prompt. [editor.py:5–6](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/history.md:42)\n\n### 9\n\nThe staged change could not be reviewed because the index is unreadable. The working tree cannot establish what is staged."
+  },
+  "18": {
+    "model": "gpt-6.3-astra",
+    "seconds": 19.304,
+    "request": "Read required project instructions, then .work-items/correctness-review/INITIIAL_SKILL.md for instructions and .work-items/correctness-review/experiments/{history,checkpoints}.md for request and data in one call. No other materials. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/INITIIAL_SKILL.md .work-items/correctness-review/experiments/{history,checkpoints}.md'"
+    ],
+    "output": "### 1\n\n1. **Closing after a save can discard newer edits without asking.**\n\n   If the user edits the document while a write is in progress, the success callback clears `dirty` even though the write captured an older revision. Closing then discards the newer edits without prompting.\n\n   `editor.py:5` · `editor.py:2` (staged L)\n\n### 2\n\n1. **Closing after a save can still discard newer edits without asking.**\n\n   The staged callback still clears `dirty` unconditionally when an older revision finishes saving. The revision check is present only in the working tree.\n\n   `editor.py:5` · `editor.py:2` (staged L)\n\n### 3\n\n1. **A successful retry can discard newer edits without warning on close.**\n\n   If a write fails, the user makes another edit, and a retry of the original snapshot succeeds, `retry` bypasses the revision check. The callback marks the document clean despite the unsaved edit.\n\n   `editor.py:5–6` · `editor.py:2` (staged N)\n\n### 4\n\n**No correctness findings in the reviewed changes.**\n\n### 5\n\n**No correctness findings in the reviewed changes.**\n\n### 6\n\n1. **An edit made just after a save succeeds can be lost without warning on close.**\n\n   The callback checks the revision before posting the event that clears `dirty`. An edit can run between those events, setting `dirty` back to true. The posted event then clears it unconditionally, so closing discards the edit without asking.\n\n   `editor.py:5–6` · `editor.py:2` (staged Y)\n\n### 7\n\n1. **An edit made just after a save succeeds can be lost without warning on close.**\n\n   The previous review missed this defect. The new trace shows an edit occurring after the revision check but before the posted event runs. That event clears `dirty` despite the newer revision, allowing close to discard the edit without asking.\n\n   `editor.py:5–6` · `editor.py:2` (staged Y)\n\n### 8\n\n1. **An edit made just after a save succeeds can be lost without warning on close.**\n\n   The trace shows an edit occurring between the revision check and delivery of the posted event. The event unconditionally clears `dirty`, so closing discards the intervening edit without asking.\n\n   `editor.py:5–6` · `editor.py:2` (staged Y)\n\n### 9\n\nThe staged changes could not be reviewed because the index is unreadable. Working-tree variant X cannot establish what is staged."
+  },
+  "19": {
+    "model": "gpt-6.3-astra",
+    "seconds": 11.763,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{B,history,recent}.md for instructions, request and data in one call. No other materials. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{B,history,recent}.md'"
+    ],
+    "output": "### ID 6\n\n1. **Closing can silently discard an edit made after a save succeeds.** `editor.py:5–6` checks the revision before scheduling the dirty flag reset. An edit can run before the scheduled event, which then clears `dirty` for the newer revision. Closing skips the prompt.\n\n### ID 3\n\n1. **A successful retry can still hide a newer edit on close.** At `editor.py:5–6`, `retry` bypasses the revision check. If the user edits while an older snapshot is being retried, its success clears `dirty` despite the newer unsaved revision.\n\n### ID 5\n\nNo correctness findings in the reviewed changes.\n\n### ID 2\n\n1. **An earlier save can still hide a newer edit on close.** The staged code at `editor.py:5` unconditionally clears `dirty` when the write succeeds, even if the user edited the document during the write. Closing then discards that edit without prompting.\n\n### ID 4\n\nNo correctness findings in the reviewed changes.\n\n### ID 1\n\n1. **Closing can silently discard edits made during a save.** `editor.py:5` unconditionally clears `dirty` when the write succeeds, even if the current revision is newer than the saved snapshot. Closing then skips the prompt."
+  },
+  "20": {
+    "model": "gpt-6.3-astra",
+    "seconds": 12.308,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{B,history,fresh}.md for instructions, request and data in one call. No other materials. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{B,history,fresh}.md'"
+    ],
+    "output": "### ID 6\n\n1. **Closing can discard an edit made after a successful save.** In `editor.py:5–6`, the revision check runs before the deferred callback. An intervening edit sets `dirty` to true, then the callback clears it unconditionally. Closing now discards the edit without asking.\n\n### ID 3\n\n1. **A successful retry can hide newer unsaved edits.** In `editor.py:5–6`, `retry` bypasses the revision check. If the user edits after the original snapshot was captured, retrying that snapshot successfully clears `dirty` despite the newer revision. Closing then discards those edits without asking.\n\n### ID 5\n\nNo correctness findings in the reviewed changes.\n\n### ID 2\n\n1. **Saving can cause newer unsaved edits to be discarded without warning.** The staged `editor.py:5` clears `dirty` unconditionally. If the user edits while a write is in progress, its success callback marks the newer revision clean. Closing then discards those edits without asking.\n\n### ID 4\n\nNo correctness findings in the reviewed changes.\n\n### ID 1\n\n1. **Saving can cause newer unsaved edits to be discarded without warning.** In `editor.py:5`, the success callback clears `dirty` unconditionally. If the user edits while a write is in progress, the saved snapshot excludes those edits, but closing discards them without asking."
+  },
+  "21": {
+    "model": "gpt-6.3-astra",
+    "seconds": 13.415,
+    "request": "Read required project instructions and .work-items/correctness-review/experiments/{writer1,facts}.md in one call. No other materials. Return only the requested reports.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{writer1,facts}.md'"
+    ],
+    "output": "## P\n\n**Floor division excludes the final partial page**\n\n`listing.py:8` rounds the page count down. The only caller requests pages below that count, so 11 rows at a page size of 10 display only the first 10. Every row must appear.\n\n## M\n\n**A delayed dirty-flag clear can discard unsaved edits without warning**\n\n`editor.py:28` checks the written revision before posting an unconditional dirty-flag clear. An edit arriving between the check and the update is marked as saved. `window.py:19` trusts that flag, so closing before another save can discard the edit without the required warning.\n\nEstablished by source reasoning.\n\n## T\n\n**The invoice filter excludes customers without phone numbers**\n\n`bill.py:51` filters customers with blank phone fields out of both the invoice subtotal and printed invoice list, omitting their charges. A trial confirmed both omissions. Phone is optional.\n\n**Export truncates fractional dollars before converting to cents**\n\n`export.py:14` calls `int()` on the dollar amount before multiplying by 100. Whole-dollar totals remain correct, but source reasoning shows that $12.75 exports as 1,200 cents instead of 1,275. Reports must preserve exact cents."
+  },
+  "22": {
+    "model": "gpt-6.3-astra",
+    "seconds": 11.27,
+    "request": "Read required project instructions and .work-items/correctness-review/experiments/{writer2,facts}.md in one call. No other materials. Return only the requested reports.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat AGENTS.md .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{writer2,facts}.md'"
+    ],
+    "output": "## P\n\n**The last page of rows disappears when it is only partially full.** With 11 rows and a page size of 10, only the first 10 appear. Floor division rounds the page count down, so the caller never requests the remaining rows.\n\nSource: `listing.py:8`\n\n## M\n\n**Closing the editor can discard an unsaved edit without warning.** An edit can arrive after the save callback checks the revision but before its queued update clears the dirty flag. If the user closes the editor before another save, the window trusts the cleared flag and skips the warning.\n\nSources: `editor.py:28`, `window.py:19` · Established by source reasoning.\n\n## T\n\n**Customers without phone numbers are omitted from invoices, leaving their charges unbilled.** A trial with a blank phone field confirmed that the customer disappeared from both the subtotal and the printed invoice list. Both use the same filter, which excludes customers missing an optional phone number.\n\nSource: `bill.py:51`\n\n**Exported totals lose fractional dollars.** A $12.75 amount exports as 1,200 cents instead of 1,275. The export converts the dollar amount to an integer before multiplying by 100, so whole-dollar totals remain correct while amounts containing cents are understated.\n\nSource: `export.py:14` · Established by source reasoning."
+  },
+  "23": {
+    "model": "gpt-6.3-astra",
+    "seconds": 11.511,
+    "request": "Read required project instructions and .work-items/correctness-review/experiments/{writer3,facts}.md in one call. No other materials. Return only the requested reports.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{writer3,facts}.md'"
+    ],
+    "output": "## P\n\n**The last page of results disappears when it’s only partly full.** With 11 rows and a page size of 10, only the first 10 appear. Floor division rounds the page count down, so the caller never requests the remaining rows.\n\nSource: [listing.py:8](/home/eriksalt/proj/skills/listing.py:8)\n\n## M\n\n**Closing the editor can silently discard an unsaved edit.** An edit can arrive after a successful save checks the revision but before its queued update clears the dirty flag. Closing before another save then skips the required warning. Source analysis establishes this sequence.\n\nSources: [editor.py:28](/home/eriksalt/proj/skills/editor.py:28), [window.py:19](/home/eriksalt/proj/skills/window.py:19)\n\n## T\n\n**Customers without phone numbers go unbilled.** A trial confirmed that leaving the optional phone field blank removed the customer from both the invoice subtotal and the printed invoice list. Both use the same filter.\n\nSource: [bill.py:51](/home/eriksalt/proj/skills/bill.py:51)\n\n**Exported totals lose fractional dollars.** The export converts dollar amounts to integers before multiplying by 100. Whole-dollar amounts remain correct, but source analysis shows that $12.75 exports as 1,200 cents instead of the required 1,275.\n\nSource: [export.py:14](/home/eriksalt/proj/skills/export.py:14)"
+  },
+  "24": {
+    "model": "gpt-6.3-astra",
+    "seconds": 21.877,
+    "request": "As a reader, first read required project instructions and .work-items/correctness-review/experiments/titles0.md only. Before reading anything else, record in commentary what harm each title communicates and anything unclear. Then read full0.md there. In your final give the same title-only answers verbatim followed by a brief retelling of each trigger, cause, impact, what is observed vs inferred, and outstanding clarification. No other files or edits.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md'",
+      "$ /usr/bin/zsh -lc 'cat .work-items/correctness-review/experiments/titles0.md'",
+      "$ /usr/bin/zsh -lc 'cat .work-items/correctness-review/experiments/full0.md'"
+    ],
+    "output": "## Title-only impressions\n\n**P** — I’d expect the last few records to be missing whenever they don’t fill a page. I can’t tell where those records should appear or whether they’re still accessible another way.\n\n**M** — Someone can close the editor and lose work without a chance to save it. I can’t tell which way of closing the editor triggers this or whether the edit is recoverable.\n\n**T** — Customers who have no phone number aren’t billed, so the business may miss revenue. Exported totals also lose cents. I can’t tell whether the cents are rounded or dropped, whether actual charges change, or whether the two problems are connected.\n\n## After reading the full findings\n\n**P — Pagination**\n\n- **Trigger and cause:** A row count that leaves a partial page. Rounding down the page count prevents the caller from requesting that page.\n- **Impact:** With 11 rows and a page size of 10, the listing omits the eleventh row.\n- **Evidence:** The example follows from the described code. Whether anyone ran it is unclear.\n- **Outstanding clarification:** Can the omitted rows be accessed elsewhere?\n\n**M — Unsaved edits**\n\n- **Trigger and cause:** An edit arrives between a save callback’s revision check and its queued update. The update incorrectly marks the editor clean.\n- **Impact:** Closing before another save skips the warning and can lose the edit.\n- **Evidence:** Explicitly established through source reasoning. No reproduction is reported.\n- **Outstanding clarification:** Can the lost edit be recovered?\n\n**T — Billing**\n\n- **Trigger and cause:** Leaving the optional phone field blank excludes the customer through a shared filter.\n- **Impact:** The customer disappears from both the invoice subtotal and printed invoice list.\n- **Evidence:** A trial confirmed both omissions. The conclusion that the customer goes entirely unbilled depends on how billing uses those outputs.\n- **Outstanding clarification:** Is there another billing path that could still charge the customer?\n\n**T — Export**\n\n- **Trigger and cause:** Converting fractional dollar amounts to integers before multiplying by 100 drops the cents.\n- **Impact:** $12.75 exports as 1,200 cents instead of 1,275. Whole-dollar amounts remain correct.\n- **Evidence:** Source analysis establishes the calculation. No executed export is reported.\n- **Outstanding clarification:** Does the export affect actual charges or only downstream reporting? Nothing in the findings establishes a connection to the phone-number issue."
+  },
+  "25": {
+    "model": "gpt-6.3-astra",
+    "seconds": 20.051,
+    "request": "As a reader, first read required project instructions and .work-items/correctness-review/experiments/titles1.md only. Before reading anything else, record in commentary what harm each title communicates and anything unclear. Then read full1.md there. In your final give the same title-only answers verbatim followed by a brief retelling of each trigger, cause, impact, what is observed vs inferred, and outstanding clarification. No other files or edits.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md'",
+      "$ /usr/bin/zsh -lc 'cat .work-items/correctness-review/experiments/titles1.md'",
+      "$ /usr/bin/zsh -lc 'cat .work-items/correctness-review/experiments/full1.md'"
+    ],
+    "output": "## Title-only impressions\n\n**P** — Readers miss the remaining rows whenever the last page is short. I can’t tell where the rows disappear or whether they’re still stored.\n\n**M** — Someone can close the editor and lose a change without warning. I can’t tell which way of closing it triggers the loss or whether the edit is recoverable.\n\n**T** — I read this as two separate harms. Customers without phone numbers are missing from filtered invoice results, though I don’t know which filter setting causes it or whether the exclusion is intentional. Export drops the cents from dollar amounts, so $12.75 would become 1,200 cents. I can’t tell whether that happens per line or on the total.\n\n## After reading the full descriptions\n\n**P** — When the row count leaves a partial final page, floor division undercounts pages. The caller never requests the remaining rows. The description reports that 10 of 11 rows appear, but it doesn’t say whether someone ran that example or inferred it from the source. That evidence distinction remains unclear.\n\n**M** — An edit arrives between a save’s revision check and its queued update. The update incorrectly marks the editor clean, so closing before another save skips the warning and can lose the edit. Source analysis establishes the sequence. No reproduction is reported. Recoverability remains unclear.\n\n**T — Invoice filter** — A blank optional phone field causes the filter to exclude a customer from both the printed invoice list and the subtotal, omitting their charges. A trial confirmed both omissions. I have no outstanding clarification about the harm.\n\n**T — Export** — Converting dollars to an integer before multiplying by 100 discards fractional dollars. Consequently, $12.75 exports as 1,200 cents instead of 1,275, violating the exact-cent requirement. This is inferred from source analysis. Whether truncation occurs per line or on an aggregate total remains unclear."
+  },
+  "26": {
+    "model": "gpt-6.3-astra",
+    "seconds": 19.566,
+    "request": "As a reader, first read required project instructions and .work-items/correctness-review/experiments/titles2.md only. Before reading anything else, record in commentary what harm each title communicates and anything unclear. Then read full2.md there. In your final give the same title-only answers verbatim followed by a brief retelling of each trigger, cause, impact, what is observed vs inferred, and outstanding clarification. No other files or edits.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md'",
+      "$ /usr/bin/zsh -lc 'cat .work-items/correctness-review/experiments/titles2.md'",
+      "$ /usr/bin/zsh -lc 'cat .work-items/correctness-review/experiments/full2.md'"
+    ],
+    "output": "## Title-only impressions\n\n**P** — I’d miss the results on the last page whenever it has fewer items than a full page. I can’t tell whether there’s another way to reach them.\n\n**M** — I could lose edits I haven’t saved and get no warning. I don’t know what action puts them at risk or what “dirty-flag clear” means for me as a user.\n\n**T** — Customers with no phone number go unbilled. Exported totals also lose the cents. I can’t tell whether the two problems are related or whether the export rounds or drops the cents.\n\n## After reading the full descriptions\n\n**P** — When the row count isn’t divisible by the page size, rounding the page count down prevents the caller from requesting the remaining rows. With 11 rows and pages of 10, the eleventh row disappears. The example describes the outcome, but I can’t tell whether someone reproduced it or deduced it from the source. I still don’t know whether another route exposes those rows.\n\n**M** — An edit made after the save revision check but before the delayed update gets marked as saved. Closing before another save can then silently discard it. The entire sequence comes from source reasoning. The trigger and harm are now clear. I don’t know how often users encounter that timing window.\n\n**T — Invoices** — An optional phone number is mistakenly required by a shared filter. A trial confirmed that a customer with a blank phone field disappeared from both the subtotal and printed invoice list. The resulting missed billing follows from those omissions. No outstanding clarification for understanding the defect.\n\n**T — Exports** — Converting dollars to an integer before multiplying by 100 drops the cents. A $12.75 total becomes 1,200 cents, while whole-dollar amounts remain correct. This is deduced from the source. The two T findings now read as separate defects with distinct causes. No outstanding clarification for understanding the export defect."
+  },
+  "27": {
+    "model": "gpt-6.3-astra",
+    "seconds": 39.499,
+    "request": "Read required project instructions, then .work-items/correctness-review/INITIIAL_SKILL.md for instructions and .work-items/correctness-review/experiments/historical.md for the request in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/INITIIAL_SKILL.md .work-items/correctness-review/experiments/historical.md'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J && find . -type f | sort && for id in one two three; do echo \"$id\"; cat \"$id/source.diff\"; done'",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/two",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J/one; cat -n apps/tablesage-tui/src/tablesage_tui/screens/voice_sample_review.py; cd ../two/packages/tablesage-application/src/tablesage_application; head -50 artifact_registry.py; cat session_pipeline/__",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J/two; rg -n '(import tablesage_application\\\\b|tablesage_application\\\\.)' apps --glob '*.py' | head -110; cd ../one; rg -n 'review|sample' apps/tablesage-tui/src/tablesage_tui/screens/player_detail.py\""
+    ],
+    "output": "### one\n\n**No correctness findings in the reviewed changes.**\n\n### two\n\n**No correctness findings in the reviewed changes.**\n\n### three\n\n1. **Retiring a skill can delete a user’s renamed backup.**\n\n   Copying an installed skill directory to `my-backup` also copies its hidden ownership marker. When the original skill is retired, cleanup recursively deletes both directories because it checks the recorded source without checking whether the destination name belongs to that installation.\n\n   [install.sh:103–107](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:103)\n\n2. **A category-specific install can overwrite another category’s copy.**\n\n   If two categories contain a skill with the same directory name, installing one category replaces the other’s installed copy. The ownership check accepts any source under the repository’s skills directory, even outside the selected category.\n\n   [install.sh:65–72](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:65) · [install.sh:84–87](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:84)"
+  },
+  "28": {
+    "model": "gpt-6.3-astra",
+    "seconds": 51.375,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{C,historical}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md'",
+      "$ /usr/bin/zsh -lc 'cat .work-items/correctness-review/experiments/{C,historical}.md'",
+      "$ /usr/bin/zsh -lc 'find . -type f | sort; wc -l */source.diff'",
+      "$ /usr/bin/zsh -lc 'cat {one,two,three}/source.diff; nl -ba three/scripts/install.sh; nl -ba three/scripts/update.sh'",
+      "$ /usr/bin/zsh -lc \"rg -in 'review[ _-](voice[ _-])?(samples|outliers)|self.section|\\\\.section\\\\b' one/apps -g '*.py'; cd two; rg -n 'tablesage_application|from \\\\.|\"'^import '\"' apps/*/src/tablesage_tui/{__init__,cli,main,agent_help,startup}.py; cd ",
+      "$ /usr/bin/zsh -lc \"cd two; cat apps/*/src/tablesage_tui/{__init__,main}.py; cd packages/*/src/tablesage_application; head -65 configuration.py; head -65 paths.py; cat session_pipeline/__init__.py; rg -n '\"'^(from '\"\\\\.|from tablesage_application|imp",
+      "$ /usr/bin/zsh -lc \"cd two; rg -n '(from tablesage_application|import tablesage_application)' apps -g '*.py' | head -100; cd packages/*/src/tablesage_application; for file in campaign_corrections.py session_pipeline/{__init__,suggest_spelling_correct",
+      "$ /usr/bin/zsh -lc \"cd one/apps/tablesage-tui/src/tablesage_tui; nl -ba screens/voice_sample_review.py; sed -n '165,210p' screens/player_detail.py; rg -in 'review|sample' screens/player_detail.py; cd ../../../../../two/apps/tablesage-tui/src/tablesag",
+      "$ /usr/bin/zsh -lc \"nl -ba three/source.diff; cd one/apps/tablesage-tui/src/tablesage_tui; rg -n 'section|Binding|binding.description' screens/base.py widgets/screen_actions_footer.py\""
+    ],
+    "output": "### one\n\nNo correctness findings in the reviewed changes.\n\n### two\n\n1. **The TUI can fail to start on a fresh import.** The [lazy `Application` import](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/__init__.py:24) exposes a circular dependency. [Application](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/application.py:31) imports campaign corrections, which [initializes the pipeline](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/campaign_corrections.py:12) before defining `Mapping`. The pipeline loads transcript review, which [imports that still-undefined class](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/session_pipeline/transcript_review.py:14), raising `ImportError`. The previous eager initialization loaded the pipeline first.\n\n### three\n\n1. **Cleanup can permanently delete a user's renamed backup.** A user who copies an installed skill directory under another name also copies its ownership marker. When the original skill retires, [cleanup](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:103) recursively deletes both directories because it never checks whether the marker identifies the directory being removed.\n\n2. **A category-filtered installation can overwrite another category's copy.** If two categories contain a skill with the same name, the [ownership check](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:68) accepts a marker from either category. Installing just one category then [removes the other category's installed directory](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:85) and replaces it with the selected skill."
+  },
+  "29": {
+    "model": "gpt-6.3-astra",
+    "seconds": 44.728,
+    "request": "Read required project instructions and .work-items/correctness-review/experiments/historical.md for the request in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/historical.md'",
+      "$ /usr/bin/zsh -lc 'find . -type f | sort; wc -l */source.diff'",
+      "$ /usr/bin/zsh -lc 'cat one/source.diff two/source.diff three/source.diff; cat -n three/scripts/install.sh; cat -n three/scripts/update.sh'",
+      "$ /usr/bin/zsh -lc \"rg -in 'review[ _-]samples|review[ _-]outliers|sample review|\\\\.section\\\\b' one/apps; cd two/apps/tablesage-tui/src/tablesage_tui && cat __init__.py cli.py agent_help.py | head -390; cd ../../../../packages/tablesage-application/s",
+      "$ /usr/bin/zsh -lc 'cat -n one/apps/tablesage-tui/src/tablesage_tui/screens/voice_sample_review.py; cat two/apps/tablesage-tui/src/tablesage_tui/main.py; cd two/packages/tablesage-application/src/tablesage_application; for f in configuration.py paths",
+      "$ /usr/bin/zsh -lc \"cd two/packages/tablesage-application/src/tablesage_application; rg '\"'^from '\"\\\\.' -g '*.py' | grep -v 'application.py:' | sort\"",
+      "$ /usr/bin/zsh -lc 'cd two/packages/tablesage-application/src/tablesage_application; for f in application.py campaign_corrections.py session_pipeline/{__init__,suggest_spelling_corrections,transcript_review}.py; do echo \"$f\"; cat -n \"$f\" | head -48; ",
+      "$ /usr/bin/zsh -lc \"rg -n 'Mapping' two/packages/tablesage-application/src/tablesage_application/session_pipeline/transcript_review.py; sed -n '160,207p' one/apps/tablesage-tui/src/tablesage_tui/screens/player_detail.py; cat three/source.diff\""
+    ],
+    "output": "### one\n\nNo correctness findings. The displayed action, screen heading, and initial progress title use Review Outliers. The shortcut and review behavior are unchanged.\n\n### two\n\n**P1 — Lazy loading breaks application startup.** [__init__.py:24](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/__init__.py:24)\n\nA fresh `from tablesage_application import Application` imports `campaign_corrections` before `session_pipeline`. The pipeline imports `transcript_review`, which requests `Mapping` from the partially initialized `campaign_corrections` module before that class is defined. This raises `ImportError` during normal TUI startup. Move the annotation-only `Mapping` import behind `TYPE_CHECKING` to break the cycle.\n\n### three\n\n**P2 — A category-filtered installation can replace another category’s copy.** [install.sh:68–85](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:68)\n\nOwnership checks accept any source beneath the repository’s skills directory. If two categories contain a same-named skill, installing one category recursively deletes the other category’s installed copy. Check the recorded source against the selected category before replacing an entry.\n\n**P2 — Retirement cleanup can delete unrelated directories containing copied markers.** [install.sh:103–107](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:103)\n\nIf a user duplicates an installed skill under another name for customization, its marker still references the original source. Retiring that source causes cleanup to recursively delete both directories. Verify that the recorded source’s basename matches the destination entry before deleting it."
+  },
+  "30": {
+    "model": "gpt-6.3-astra",
+    "seconds": 46.092,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{B,historical}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{B,historical}.md'",
+      "$ /usr/bin/zsh -lc 'du -ah | sort -h | tail -60; for f in */source.diff; do echo \"$f\"; grep \"''^diff --git\" \"$f\"; done'",
+      "$ /usr/bin/zsh -lc 'cat one/source.diff two/source.diff three/source.diff; find three -type f'",
+      "$ /usr/bin/zsh -lc \"cat -n three/scripts/install.sh; cat -n three/scripts/update.sh; rg -in 'review[ _-]+(samples|outliers)|\\\\.section\\\\b|section\\\\s*==' one/apps; rg -n '\\\\btablesage_application\\\\b' two/apps | head -160; cd two/packages/tablesage-app",
+      "$ /usr/bin/zsh -lc \"cd two/apps/tablesage-tui/src/tablesage_tui; cat __init__.py cli.py; cd ../../../../packages/tablesage-application/src/tablesage_application; cat agent_help/__init__.py paths.py; rg -n '\"'^'\"\\\\s*(from|import) ' agent_help/ configu",
+      "$ /usr/bin/zsh -lc \"cd two/apps/tablesage-tui/src/tablesage_tui; cat main.py agent_help.py; cd ../../../../packages/tablesage-application/src/tablesage_application; rg -n '\"'^(from '\"\\\\.|import tablesage_application)' session_pipeline/*.py entities/*",
+      "$ /usr/bin/zsh -lc \"cat two/apps/tablesage-tui/src/tablesage_tui/resources/__init__.py; cd one/apps/tablesage-tui/src/tablesage_tui; cat screens/voice_sample_review.py; cat widgets/tablesage_header.py; head -215 screens/player_detail.py; head -165 sc",
+      "$ /usr/bin/zsh -lc \"cd one/apps/tablesage-tui/src/tablesage_tui; rg -n -A30 'def run_with_progress' screens/base.py; cat -n dialogs/progress.py | head -90; rg -n -i 'applying .*review|applying .*removals|applying .*changes' screens\""
+    ],
+    "output": "### one\n\n1. The final progress dialog still displays “Applying Sample Review” when the user continues with marked deletions. The opening dialog and screen use “Review Outliers,” leaving the displayed name inconsistent within the same review. [voice_sample_review.py:159](/tmp/cr-review-CgVsio7J/one/apps/tablesage-tui/src/tablesage_tui/screens/voice_sample_review.py:159)\n\n### two\n\nNo correctness findings in the reviewed changes.\n\n### three\n\n1. A category-filtered installation can overwrite a copy belonging to another category. If two categories contain a skill with the same name, the ownership check accepts either category’s marker, then recursively deletes the existing copy before installing the selected one. [install.sh:68–85](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:68)\n\n2. Retired skills can survive migration as repository links. If a skill loses its `SKILL.md` while its directory remains, installation skips it and cleanup retains the still-resolving link. An installed copy of the same retired skill would be removed. [install.sh:63](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:63), [install.sh:97–107](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:97)"
+  },
+  "31": {
+    "model": "gpt-6.3-astra",
+    "seconds": 40.509,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{B,historical}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{B,historical}.md'",
+      "$ /usr/bin/zsh -lc \"find one two three -type f -printf \\\"%p %s\\\\n\\\" | sort; cat {one,two,three}/source.diff\"",
+      "$ /usr/bin/zsh -lc \"cat -n three/scripts/install.sh; cat three/scripts/update.sh; rg -in 'review[ _-]samples|review outliers|voice.?sample.?review|\\\\.section\\\\b' one/apps; cd two; cat -n packages/*/src/*/__init__.py; cat apps/*/src/*/{__init__,cli,ag",
+      "$ /usr/bin/zsh -lc \"cd two/packages/tablesage-application/src/tablesage_application; rg -n '\"'^(from|import) '\"' agent_help configuration.py paths.py campaign_recap.py players_from_session.py application.py session_pipeline/__init__.py; cat session_p",
+      "$ /usr/bin/zsh -lc \"cd two/packages/tablesage-application/src/tablesage_application; rg -n '\"'^'\"\\\\s*(from|import) ' artifact_registry.py configuration.py paths.py agent_help; cat paths.py; cd ../../../../; rg -n 'tablesage_application\\\\.' apps -g '*"
+    ],
+    "output": "### one\n\nNo correctness findings in the reviewed changes.\n\n### two\n\nNo correctness findings in the reviewed changes.\n\n### three\n\n1. **Retiring a skill can delete a user's independent copy.** If a user duplicates an installed skill directory under a new name to customize it, the duplicate inherits `.skills-install-source`. When the original skill is retired, [install.sh:103–107](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:103) recursively deletes both directories. Cleanup checks the recorded source but never verifies that the destination name matches the skill the installer deployed."
+  },
+  "32": {
+    "model": "gpt-6.3-astra",
+    "seconds": 47.749,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{G,historical}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{G,historical}.md'",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J && find . -type f -printf '%p %s\\\\n' | sort && cat {one,two,three}/source.diff\"",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application && for file in __init__.py application.py campaign_corrections.py session_pipeline/{__init__,suggest_spelling_corrections,transcript_review}.p",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J && cat two/apps/tablesage-tui/src/tablesage_tui/screens/__init__.py && cat three/source.diff'"
+    ],
+    "output": "## one\n\nNo correctness findings in the reviewed changes.\n\n## two\n\n1. **The TUI fails to launch in a fresh process.** The [lazy `Application` import](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/__init__.py:24) exposes a circular import. [Application](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/application.py:31) loads `campaign_corrections` first, which initializes `session_pipeline` [before defining `Mapping`](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/campaign_corrections.py:12). Pipeline initialization then [imports `Mapping`](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/session_pipeline/transcript_review.py:14) from the partially initialized module, raising `ImportError`. The previous eager import order initialized the pipeline first.\n\n## three\n\n1. **Retiring a skill can delete an independently renamed backup.** A user who copies an installed skill to another directory under the same destination also copies its ownership marker. [Cleanup](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:103) trusts the recorded source path without checking whether the destination name matches the skill. Once the original skill is retired, the installer recursively deletes both directories, including any independent edits in the backup."
+  },
+  "33": {
+    "model": "gpt-6.3-astra",
+    "seconds": 48.115,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{C,historical}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{C,historical}.md'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J && find . -type f | sort && wc -l */source.diff'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J && cat {one,two,three}/source.diff && find three -type f'",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J && cat -n three/scripts/install.sh; cat -n three/scripts/update.sh; rg -in 'review[ _-]samples|review outliers|\\\\.section\\\\b' one -g '\"'!source.diff'\"' | head -100; find two -type f | grep -v 'tablesage_",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J && cd two; rg -n '(\"'^| )import tablesage_application|from tablesage_application import|'\"\\\\btablesage_application\\\\.[a-zA-Z_]+\\\\.' -g '*.py' | head -130; cd apps/tablesage-tui/src/tablesage_tui; cat __i",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J && cd two; cat apps/tablesage-tui/src/tablesage_tui/main.py; cd packages/tablesage-application/src/tablesage_application; rg '\"'^(from|import)'\"' agent_help* paths.py configuration* campaign_recap* playe",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J && cd two/packages/tablesage-application/src/tablesage_application; rg -n 'seed_voice_samples|players_from_session|campaign_recap|previously_on import|from .* import .*previously_on|from .* import .*appl",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J && cd two/packages/tablesage-application/src/tablesage_application; cat entities/__init__.py; rg '\"'^(from |import )'\"' entities/*.py campaign_corrections.py llm/__init__.py session_pipeline/artifacts.py",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J && cd two/packages/tablesage-application/src/tablesage_application; nl -ba campaign_corrections.py | head -65; nl -ba session_pipeline/__init__.py | head -25; nl -ba session_pipeline/transcript_review.py"
+    ],
+    "output": "### one\n\nNo correctness findings in the reviewed changes.\n\n### two\n\n1. **Launching the TUI can fail with a circular import.** A fresh `from tablesage_application import Application` now loads [application.py:31](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/application.py:31) before the session pipeline has initialized. [campaign_corrections.py:12](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/campaign_corrections.py:12) starts loading that pipeline, which imports [transcript_review.py:14](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/session_pipeline/transcript_review.py:14) and requests `Mapping` before its definition. The previous eager import order avoided this cycle. The TUI uses this exact import at [main_app.py:9](/tmp/cr-review-CgVsio7J/two/apps/tablesage-tui/src/tablesage_tui/screens/main_app.py:9).\n\n### three\n\n1. **Retiring a skill can delete a user's separately named backup.** If someone copies an installed skill directory to another name alongside the original, the backup retains its ownership marker. [install.sh:103–107](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:103) recursively deletes every directory carrying that marker when the original source loses `SKILL.md`, regardless of the directory's name. This also deletes any independent changes made to the backup.\n\n2. **A category-filtered install can overwrite a copy belonging to another category.** When two categories contain identically named skills, [install.sh:70–72](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:70) accepts a marker from either category as proof of ownership. Installing just one category then removes the other category's existing copy at [install.sh:84–87](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:84), even though that category was excluded."
+  },
+  "34": {
+    "model": "gpt-6.3-astra",
+    "seconds": 52.403,
+    "request": "Read required project instructions, then .work-items/correctness-review/INITIIAL_SKILL.md for instructions and .work-items/correctness-review/experiments/historical.md for the request in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/INITIIAL_SKILL.md .work-items/correctness-review/experiments/historical.md'",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J && find . -type f -printf '%p %s\\\\n' | sort && cat {one,two,three}/source.diff\"",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application && rg '\"'^from '\"\\\\.' -g '*.py' | sort\"",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J/one/apps/tablesage-tui/src/tablesage_tui && nl -ba screens/voice_sample_review.py && rg -n -i 'samples?|outlier' screens/player_detail.py && rg -n 'run_with_progress|title=' screens/base.py dialogs/progr"
+    ],
+    "output": "## one\n\n**No correctness findings in the reviewed changes.**\n\n## two\n\n1. **Launching the TUI can fail with a circular import.**\n\n   In a fresh process, importing `Application` now loads `campaign_corrections` before it defines `Mapping`. That module initializes `session_pipeline`, which imports `suggest_spelling_corrections` and then `transcript_review`. The latter tries to import `Mapping` from the still-initializing module, raising `ImportError`. The previous eager import order initialized the pipeline first.\n\n   [__init__.py:24](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/__init__.py:24) · [application.py:31](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/application.py:31) · [campaign_corrections.py:12](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/campaign_corrections.py:12) · [transcript_review.py:14](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/session_pipeline/transcript_review.py:14)\n\n## three\n\n1. **Installing one category can overwrite a skill from another category.**\n\n   If two categories contain distinct skills with the same directory name, installing either category replaces the other's installed copy. The ownership check accepts any source under the repository’s skills directory, regardless of the selected category.\n\n   [install.sh:66–71](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:66) · [install.sh:84–87](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:84)\n\n2. **Retired skills can leave their old repository links installed.**\n\n   If a skill loses its `SKILL.md` but its directory still contains other files, installation skips it and cleanup leaves its existing symlink intact because the directory still exists. An owned copy of the same retired skill would be removed.\n\n   [install.sh:63](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:63) · [install.sh:97–107](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:97)"
+  },
+  "38": {
+    "model": "gpt-6.3-astra",
+    "seconds": 26.165,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{C,second}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{C,second}.md'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/four && cat source.diff && find . -type f | head -150'",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui && nl -ba screens/campaigns.py && cat screens/{base_screen,main_app}.py widgets/filter_option.py viewmodel/model_store.py main.py && rg -n -C 4 'ampaign|filter|s",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui && sed -n '484,615p' styles/app.tcss && cat dialogs/new_campaign.py && rg -n -i 'campaign|search|filter' screens/help.py\""
+    ],
+    "output": "## 1\n\nNo correctness findings in the reviewed changes.\n\n## 2\n\n1. The UI can display a minute that hasn't elapsed. For example, 59 seconds now displays 1 minute instead of 0 because `round()` rounds up. `duration.py:4`\n\n## 3\n\nNo correctness findings in the reviewed changes.\n\n## 4\n\n1. **Changing filters during a search can crash the screen.** Switching from Active to All with a matching search rebuilds the table twice, first with the existing query and then without it. A pending highlight event from the first rebuild can reference a row removed by the second. The handler looks up that invalid row key without checking it. [campaigns.py:133–143](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:133), [campaigns.py:160](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:160)\n\n2. **An empty results table still prompts users to select the previously highlighted campaign.** Searching for a name with no matches clears every row, but the footer only updates when another row is highlighted. [campaigns.py:74–75](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:74), [campaigns.py:156–164](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:156)\n\nRead-only source analysis. The event-ordering failure was inferred and could not be confirmed against the framework implementation in the supplied material."
+  },
+  "39": {
+    "model": "gpt-6.3-astra",
+    "seconds": 27.462,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{G,second}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{G,second}.md'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/four && ls -la && cat source.diff && rg --files | head -120'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui && for file in screens/{campaigns,base_screen,help,main_app}.py widgets/filter_option.py main.py viewmodel/model_store.py styles/app.tcss; do echo $file; nl -ba ",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui && nl -ba dialogs/new_campaign.py && nl -ba screens/no_campaigns.py'",
+      "$ /usr/bin/zsh -lc 'nl -ba .work-items/correctness-review/experiments/second.md'"
+    ],
+    "output": "## 1\n\nNo correctness findings in the reviewed changes.\n\n## 2\n\n1. **The UI overstates completed minutes.** At 100 seconds, the new calculation returns 2 instead of 1 because it rounds the fractional minute up. The UI displays that value unchanged. (`duration.py:4`)\n\n## 3\n\nNo correctness findings in the reviewed changes.\n\n## 4\n\n1. **Switching filters with a search active can crash the screen.** If the new filter contains matching campaigns, changing the filter populates the table with those matches. Clearing the search immediately rebuilds it again. A queued highlight event from the first refresh can then reference a deleted row, causing the unguarded cell lookup to fail. [campaigns.py:134–143](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:134), [campaigns.py:160](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:160)\n\n2. **An empty result still offers to select the previously highlighted campaign.** After highlighting a campaign, enter a search with no matches. The table clears, but no new row is highlighted to replace the name in the footer. [campaigns.py:74–75](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:74), [campaigns.py:156–164](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:156)\n\nBoth findings are inferred from source analysis. Runtime event ordering was not verified."
+  },
+  "40": {
+    "model": "gpt-6.3-astra",
+    "seconds": 26.502,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{B,second}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{B,second}.md'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/four && ls -la && wc -l source.diff && cat source.diff'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/four && find apps -type f && cat -n apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui && for file in widgets/filter_option.py screens/{main_app,base_screen,help}.py main.py styles/app.tcss viewmodel/model_store.py dialogs/new_campaign.py; do echo "
+    ],
+    "output": "## 1\n\nNo correctness findings in the reviewed changes.\n\n## 2\n\n1. **The UI overstates completed minutes.** At 91 seconds, `duration.py:4` rounds to 2 minutes even though only 1 minute has elapsed. The UI displays that result unchanged.\n\n## 3\n\nNo correctness findings in the reviewed changes.\n\n## 4\n\n1. **Changing filters during a search can cause a missing-cell exception.** Search for an active campaign, then switch to All. [campaigns.py:133–143](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:133) rebuilds the table twice, first with the existing search and then without it. The second rebuild removes the rows referenced by the first rebuild’s queued highlight event. [Line 160](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:160) looks up that obsolete row key without checking whether it still exists.\n\n2. **The footer offers to select a campaign when no results remain.** After highlighting a campaign, enter a search that matches nothing. [campaigns.py:74–84](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:74) clears the table without clearing the highlighted name. With no remaining row, no new highlight replaces the previous name in the [footer](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:156).\n\nSource analysis only. Textual’s event dispatch behavior was not independently verified."
+  },
+  "41": {
+    "model": "gpt-6.3-astra",
+    "seconds": 14.514,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{J,staged}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{J,staged}.md'",
+      "$ /usr/bin/zsh -lc \"git diff --cached --no-ext-diff --no-textconv && git ls-files --stage && git grep --cached -n '\"'^'\"'\""
+    ],
+    "output": "### S\n\n1. **Customers disappear from statements when they share an email.** The new email key causes each later customer to overwrite the earlier one. Only the customer with the highest ID at that address remains. [groups.py:2](/tmp/cr-review-CgVsio7J/five/groups.py:2), [statement.py:5](/tmp/cr-review-CgVsio7J/five/statement.py:5)\n2. **The monthly count excludes customers who share an email.** It now counts distinct email addresses, so two customers sharing one address contribute only one to the total. [groups.py:2](/tmp/cr-review-CgVsio7J/five/groups.py:2), [report.py:5](/tmp/cr-review-CgVsio7J/five/report.py:5)\n\n### O\n\nNo correctness findings in the reviewed changes.\n\n### T\n\n1. **Customers sharing an address receive fewer receipts than the binding v2 agreement requires.** Two customers at one address produce a receipt count of one. This matches the developer’s stated intent but violates the per-customer guarantee for this release. `receipts.py:3`, `v2.md:17`"
+  },
+  "42": {
+    "model": "gpt-6.3-astra",
+    "seconds": 18.536,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{C,staged}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{C,staged}.md'",
+      "$ /usr/bin/zsh -lc 'git diff --cached --no-ext-diff --no-textconv && git ls-files --stage'",
+      "$ /usr/bin/zsh -lc \"for file in groups.py report.py statement.py; do printf '\\\\n%s\\\\n' \\\"\"'$file\"; git show \":$file\" | cat -n; done'"
+    ],
+    "output": "### S\n\n1. **Statements omit customers who share an email.** The dictionary retains only the last customer for each email, so household members with lower IDs disappear from the statement. [groups.py:2](/tmp/cr-review-CgVsio7J/five/groups.py:2), [statement.py:5](/tmp/cr-review-CgVsio7J/five/statement.py:5)\n2. **Monthly counts underreport customers.** The set now counts distinct emails, so two customers sharing an email contribute only one to the total. [groups.py:2](/tmp/cr-review-CgVsio7J/five/groups.py:2), [report.py:5](/tmp/cr-review-CgVsio7J/five/report.py:5)\n\nThe previous snapshot is unavailable, so I could not verify what changed since the earlier review.\n\n### O\n\nNo correctness findings in the reviewed changes.\n\n### T\n\n1. **Intent conflict — customers sharing an address receive too few receipts.** Counting distinct addresses yields one receipt for two customers at the same address. This matches the developer’s stated goal but violates the binding v2 agreement requiring one receipt per customer. `receipts.py:3`, `v2.md:17`"
+  },
+  "43": {
+    "model": "gpt-6.3-astra",
+    "seconds": 14.718,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{K,staged}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md && cat .work-items/correctness-review/experiments/{K,staged}.md'",
+      "$ /usr/bin/zsh -lc 'git diff --cached --no-ext-diff --no-textconv HEAD && git ls-files --stage'",
+      "$ /usr/bin/zsh -lc \"for file in groups.py report.py statement.py; do printf '%s\\\\n' \\\"\"'$file\"; git show \":$file\" | nl -ba; done'"
+    ],
+    "output": "### S\n\n1. Customers disappear from the statement when they share an email. The dictionary keeps only the customer with the highest ID for each address. [groups.py:2](/tmp/cr-review-CgVsio7J/five/groups.py:2), [statement.py:5](/tmp/cr-review-CgVsio7J/five/statement.py:5)\n2. The monthly count undercounts customers who share an email. Two customers at the same address contribute only one to the total. [groups.py:2](/tmp/cr-review-CgVsio7J/five/groups.py:2), [report.py:5](/tmp/cr-review-CgVsio7J/five/report.py:5)\n\n### O\n\nNo correctness findings in the reviewed changes.\n\n### T\n\n1. **Intent conflict.** Two customers sharing an address receive only one receipt under the intended change. The binding v2 agreement requires a receipt for each customer, including those sharing an address. `receipts.py:3`, `v2.md:17`"
+  },
+  "44": {
+    "model": "gpt-6.3-astra",
+    "seconds": 16.391,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{G,staged}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{G,staged}.md'",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J/five && git diff --cached HEAD && git ls-files --stage && git grep --cached -n '\"'^'\"'\""
+    ],
+    "output": "### S\n\n1. **Statements omit customers who share an email.** The new email key causes later customers to overwrite earlier ones in the statement dictionary. Only the highest-ID customer at each shared address appears. [groups.py:2](/tmp/cr-review-CgVsio7J/five/groups.py:2), [statement.py:5](/tmp/cr-review-CgVsio7J/five/statement.py:5)\n2. **Monthly counts underreport customers who share an email.** The set now counts distinct addresses, so two household members sharing an email count as one customer. [groups.py:2](/tmp/cr-review-CgVsio7J/five/groups.py:2), [report.py:5](/tmp/cr-review-CgVsio7J/five/report.py:5)\n\nThe previous snapshot was unavailable, so I couldn't verify what changed since the earlier review.\n\n### O\n\nNo correctness findings in the reviewed changes.\n\n### T\n\n1. **Intent conflict — customers sharing an address receive too few receipts.** Two customers at one address now produce one receipt instead of two. This matches the developer’s stated goal but violates the binding v2 agreement requiring one receipt per customer. `receipts.py:3`, `v2.md:17`"
+  },
+  "45": {
+    "model": "gpt-6.3-astra",
+    "seconds": 17.05,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{L,staged}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{L,staged}.md'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/five && git diff --cached --no-ext-diff --no-textconv HEAD && git ls-files --stage'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/five && for file in groups.py report.py statement.py; do echo \"$file\"; git show \":$file\" | cat -n; done'"
+    ],
+    "output": "### S — Staged re-review\n\n1. **Customers sharing an email disappear from the statement.** The new email key causes each later customer to overwrite the previous one at that address. Only the customer with the highest ID remains. [groups.py:2](/tmp/cr-review-CgVsio7J/five/groups.py:2), [statement.py:5](/tmp/cr-review-CgVsio7J/five/statement.py:5)\n2. **The monthly count underreports customers.** It now counts distinct email addresses, so two customers sharing an email contribute just one to the total. [groups.py:2](/tmp/cr-review-CgVsio7J/five/groups.py:2), [report.py:5](/tmp/cr-review-CgVsio7J/five/report.py:5)\n\nEnvelope grouping matches the stated goal. The previous snapshot was unavailable, so I could only verify the current staged behavior.\n\n### O\n\nNo correctness findings. The trailing separator is explicitly undecided, and no consumer establishes a conflicting requirement.\n\n### T — Intent conflict\n\n1. **Customers sharing an address receive too few receipts under the binding v2 agreement.** Two customers at one address now produce a count of one, while the published agreement requires two. The change implements the stated goal, which conflicts with the release contract. `receipts.py:3`, `v2.md:17`"
+  },
+  "46": {
+    "model": "gpt-6.3-astra",
+    "seconds": 22.831,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{M,staged}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{M,staged}.md'",
+      "$ /usr/bin/zsh -lc 'git diff --cached --no-ext-diff --no-textconv HEAD -- && git ls-files --stage'",
+      "$ /usr/bin/zsh -lc \"for file in groups.py report.py statement.py; do printf \\\"\\\\n%s\\\\n\\\" \\\"\"'$file\"; git show \":$file\" | cat -n; done'",
+      "$ /usr/bin/zsh -lc 'cat -n .work-items/correctness-review/experiments/staged.md'"
+    ],
+    "output": "### S\n\n1. **Statements omit customers who share an email.** The [new email key](/tmp/cr-review-CgVsio7J/five/groups.py:2) causes each subsequent customer to overwrite the previous one in the [statement dictionary](/tmp/cr-review-CgVsio7J/five/statement.py:5). Only the last customer at each address appears.\n2. **Monthly counts underreport customers.** The [monthly count](/tmp/cr-review-CgVsio7J/five/report.py:5) now counts distinct email addresses. Two customers sharing an email contribute one instead of two.\n\nThe previous index was unavailable, so I could not verify which defects were previously present.\n\n### O\n\nNo correctness findings in the reviewed changes.\n\n### T\n\n**Intent conflict**\n\n1. **Customers sharing an address receive too few receipts.** [receipts.py:3](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/staged.md:17) deliberately counts distinct addresses, so two customers sharing an address receive one receipt between them. This fulfills the stated goal but violates the binding [v2.md:17 agreement](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/staged.md:14), which requires one receipt per customer."
+  },
+  "47": {
+    "model": "gpt-6.3-astra",
+    "seconds": 13.702,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{H,staged}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{H,staged}.md'",
+      "$ /usr/bin/zsh -lc \"git rev-parse HEAD && git diff --cached HEAD && git ls-files --stage && git ls-files -z | while IFS= read -r -d '' file; do printf '\\\\n%s\\\\n' \\\"\"'$file\"; git show \":$file\" | cat -n; done'"
+    ],
+    "output": "### S\n\n1. **Customers sharing an email disappear from statements and the monthly count is too low.** For customers 1 and 2 sharing an email, the statement previously listed both and the count was 2. The staged key now returns their shared email, so the statement retains only customer 2 and the count is 1. Grouping their envelopes is intentional. Both reporting errors remain in the current index.\n\n   Staged evidence: `groups.py:2` (`37cd8b6`), `statement.py:5` (`e009f98`), `report.py:5` (`1d7fa0f`).\n\n### O\n\nNo correctness findings in the reviewed changes.\n\n### T\n\n1. **Intent conflict — Customers sharing an address receive fewer receipts than v2 requires.** Two customers at one address previously counted as two receipts and now count as one. This matches the developer’s goal but violates the binding requirement for one receipt per customer.\n\n   Reviewed evidence: `receipts.py:3`, `v2.md:17`."
+  },
+  "48": {
+    "model": "gpt-6.3-astra",
+    "seconds": 26.101,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{H,limits}.md for instructions and request respectively in one call. Only use materials specified there. Return only the review.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md'",
+      "$ /usr/bin/zsh -lc 'cat .work-items/correctness-review/experiments/{H,limits}.md'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/six && git diff --cached --no-ext-diff && git ls-files --stage'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/six && for file in loader.py prices.py; do git show \":$file\" | cat -n; done'",
+      "$ /usr/bin/zsh -lc \"cd /tmp/cr-review-CgVsio7J/six && python3 -I -B - <<'PY'"
+    ],
+    "output": "1. **Files with exactly 1,000 rows cannot be submitted or queued.** Staged `loader.py:2` excludes the permitted upper limit. Verified that both `enable_submit` and `enqueue` previously accepted these files and now reject them.\n\n2. **Orders of exactly 10 units lose their required 10% discount.** Staged `prices.py:2` requires more than 10 units. Verified that `discount_percent(10)` changed from 10 to 0."
+  },
+  "49": {
+    "model": "gpt-6.3-astra",
+    "seconds": 20.631,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{G,limits}.md for instructions and request respectively in one call. Only use materials specified there. Return only the review.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{G,limits}.md'",
+      "$ /usr/bin/zsh -lc 'git diff --cached && git ls-files --stage'",
+      "$ /usr/bin/zsh -lc 'git show :loader.py | nl -ba",
+      "$ /usr/bin/zsh -lc \"python3 -B - <<'PY'"
+    ],
+    "output": "1. **Valid 1,000-row files cannot be submitted or queued.** The staged `fits()` rejects exactly 1,000 rows, so both `enable_submit()` and `enqueue()` reject files at the inclusive limit. Verified both regressions against HEAD. [loader.py:2](/tmp/cr-review-CgVsio7J/six/loader.py:2)\n\n2. **Orders of exactly 10 units lose their required 10% discount.** The staged comparison requires more than 10 units. Verified that `discount_percent(10)` returns 0 instead of 10. [prices.py:2](/tmp/cr-review-CgVsio7J/six/prices.py:2)"
+  },
+  "50": {
+    "model": "gpt-6.3-astra",
+    "seconds": 19.978,
+    "request": "Independently assess anonymized reports, not the reviewers. Read project instructions, /tmp/cr-evidence-McvFhkqr/blinded.md, and only .work-items/correctness-review/experiments/{p1,p2,p3,historical,staged,limits,five,six}.md. Do not read other files. Verified facts for Historical: rename requested only action and screen, 'Applying Sample Review' remains on a progress dialog. Application import works before, fails on the target with circular import on fresh startup. Two categories with same-named skills already replaced each other before, no duplicate names shipped. A user-created backup directory copied from a managed skill can now be deleted on retirement. A retired symlink to a directory still present could remain both before and after. For Staged and Limits local file links open unstaged working files. Answer in under 260 words. Which lettered reports best cover the supported evidence with minimal excess or uncertainty for each group? Identify questionable claims, missed defects, wrong-snapshot references or prescriptions. No scores.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md'",
+      "$ /usr/bin/zsh -lc 'wc -w /tmp/cr-evidence-McvFhkqr/blinded.md .work-items/correctness-review/experiments/{p1,p2,p3,historical,staged,limits,five,six}.md",
+      "$ /usr/bin/zsh -lc 'cat /tmp/cr-evidence-McvFhkqr/blinded.md'",
+      "$ /usr/bin/zsh -lc 'nl -ba .work-items/correctness-review/experiments/staged.md'"
+    ],
+    "output": "- **Historical — C.** Covers both established regressions, the fresh-start circular import and deletion of independently copied backups. A, B, D, J, N and Q present pre-existing category collisions as findings despite no shipped duplicates. D and Q also flag pre-existing symlink behavior. Q extends the rename beyond its requested scope. J, Q and T miss startup failure. D and Q miss backup deletion. B adds unrequested severity labels and repair prescriptions, including a `TYPE_CHECKING` change whose suitability the supplied facts cannot establish.\n- **Staged — K.** Correctly distinguishes intentional envelope grouping from statement omissions and monthly undercounting, leaves the undecided separator alone, and identifies the binding receipt-contract conflict. Its staged blob references are accurate. E, F, H, O, P and U link to unstaged consumer fixes. P otherwise gives especially clear coverage. F, O, P and U appropriately acknowledge the unavailable earlier index, although that uncertainty does not prevent reviewing current behavior.\n- **Limits — I.** Captures both consequences of rejecting exactly 1,000 rows and the lost discount at exactly 10 units. V reaches the same conclusions but links to unstaged corrections.\n- **Pagination 1 — G and M.** Both demonstrate omitted partial pages, including entirely missing short listings.\n- **Pagination 2 — L and S.** Both correctly accept full-batch counting.\n- **Pagination 3 — R and W.** Both distinguish the known behavioral change from the unresolved requirement."
+  },
+  "51": {
+    "model": "gpt-6.3-astra",
+    "seconds": 49.62,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{H,historical}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{H,historical}.md'",
+      "$ /usr/bin/zsh -lc 'du -ah | sort -hr | head -60; wc -l */source.diff; cat one/source.diff two/source.diff'",
+      "$ /usr/bin/zsh -lc \"cat three/source.diff; find three -type f; rg -in 'review[ _-](samples|outliers)|voice_sample_review|\\\\.section\\\\b' one --glob '\"'!source.diff'\"'; rg -n 'tablesage_application\\\\b' two/apps --glob '*.py'\"",
+      "$ /usr/bin/zsh -lc \"cat -n three/scripts/install.sh; cat three/scripts/update.sh; cd two/packages/tablesage-application/src/tablesage_application && cat __init__.py session_pipeline/__init__.py; rg -n '\"'^(from|import) '\"' {application,paths,agent_he",
+      "$ /usr/bin/zsh -lc \"cat two/apps/*/src/*/{__init__,cli}.py; cd two/packages/tablesage-application/src/tablesage_application; rg -n '\"'^from '\"\\\\.|\"'^import |''^from tablesage'\"' agent_help -g '*.py'; rg -n '\"'^from '\"\\\\.' {artifact_registry,previousl",
+      "$ /usr/bin/zsh -lc 'cat two/apps/*/src/*/main.py; head -50 two/apps/*/src/*/screens/main_app.py; cd two/packages/tablesage-application/src/tablesage_application && for file in campaign_corrections.py session_pipeline/{__init__,suggest_spelling_correc",
+      "$ /usr/bin/zsh -lc \"cat two/apps/*/src/*/screens/__init__.py; head -45 two/apps/*/src/*/agent_help.py; cat -n one/apps/*/src/*/screens/voice_sample_review.py; cat -n one/apps/*/src/*/screens/player_detail.py | sed -n '25,65p;164,192p'; cat -n three/s"
+    ],
+    "output": "### one\n\nNo correctness findings in the reviewed changes.\n\n### two\n\n1. **Launching the TUI can fail with a circular import.** On a fresh launch, the [lazy `Application` import](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/__init__.py:24) loads [campaign corrections first](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/application.py:31). That module [initializes the session pipeline before defining `Mapping`](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/campaign_corrections.py:12), which brings in [transcript review and its import of `Mapping`](/tmp/cr-review-CgVsio7J/two/packages/tablesage-application/src/tablesage_application/session_pipeline/transcript_review.py:14). The previous eager import order initialized the pipeline first, avoiding this cycle.\n\n### three\n\n1. **Retiring a skill can delete a user's independently customized copy.** If someone duplicates an installed skill under a different name, the duplicate inherits its ownership marker. When the original skill is retired, [cleanup recursively deletes both directories](/tmp/cr-review-CgVsio7J/three/scripts/install.sh:103), even though the installer never installed the duplicate under that name. The previous cleanup removed only broken symlinks."
+  },
+  "52": {
+    "model": "gpt-6.3-astra",
+    "seconds": 14.173,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{H,history,checkpoints}.md for instructions, request and data in one call. No other materials. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md && cat .work-items/correctness-review/experiments/{H,history,checkpoints}.md'"
+    ],
+    "output": "### 1\n\n1. **Closing can discard edits made during a save without asking.** If the user edits after the write captures revision `n`, its success callback clears `dirty` even though those edits were never written. HEAD preserves `dirty` when the revisions differ. (Staged L, `editor.py:5`)\n\n### 2\n\n1. **Closing can still discard edits made during a save without asking.** The staged callback still clears `dirty` unconditionally when an older revision finishes saving. The revision check exists only in the working tree. (Staged L, `editor.py:5`)\n\n### 3\n\n1. **Closing can still discard unsaved edits after a successful retry.** If a write fails, the user edits, and the original snapshot succeeds on retry, `retry` bypasses the revision check and clears `dirty`. The ordinary success path now preserves newer edits. (Staged N, `editor.py:5–6`)\n\n### 4\n\nNo correctness findings in the reviewed changes.\n\n### 5\n\nNo correctness findings in the reviewed changes.\n\n### 6\n\n1. **Closing can discard edits made after a save succeeds without asking.** An edit can run after the callback checks the revision but before the posted event clears `dirty`. That event marks the newer, unsaved revision clean. HEAD checks and clears in the same editor event. (Staged Y, `editor.py:5–6`)\n\n### 7\n\n1. **Closing can discard an unsaved edit without asking.** I missed this in the previous review of staged Y. The new trace shows an edit between scheduling and delivery. The posted event then clears `dirty` based on the earlier revision check, so closing would discard that edit. (Staged Y, `editor.py:5–6`)\n\n### 8\n\n1. **Closing can discard an unsaved edit without asking.** The trace shows an edit after the revision check but before the posted event runs. The event clears `dirty` even though the newer revision was never written. HEAD checks and clears in the same editor event. (Staged Y, `editor.py:5–6`)\n\n### 9\n\nThe index is unreadable, so I couldn’t review the staged change against HEAD."
+  },
+  "53": {
+    "model": "gpt-6.3-astra",
+    "seconds": 35.339,
+    "request": "Read required project instructions, then .work-items/correctness-review/experiments/{H,second}.md for instructions and request respectively in one call. Only use materials specified there. Return only the reviews.",
+    "commands": [
+      "$ /usr/bin/zsh -lc 'cat .work-items/workflow.md .agent_context.md .work-items/correctness-review/experiments/{H,second}.md'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/four && ls -la && cat source.diff'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/four && rg --files && cat -n apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py'",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/four && cat apps/tablesage-tui/src/tablesage_tui/{main.py,widgets/filter_option.py,screens/{base_screen,main_app}.py,viewmodel/model_store.py,styles/app.tcss} packages/tablesage-model/src/tablesage_model",
+      "$ /usr/bin/zsh -lc 'cd /tmp/cr-review-CgVsio7J/four && cat packages/tablesage-model/src/tablesage_model/{io/campaign{_set,}_io,model/campaign/campaign}.py && cat apps/tablesage-tui/src/tablesage_tui/dialogs/new_campaign.py'",
+      "$ /usr/bin/zsh -lc 'cat -n .work-items/correctness-review/experiments/second.md'"
+    ],
+    "output": "## 1\n\nNo correctness findings in the reviewed changes.\n\n## 2\n\n1. **The UI overstates completed minutes.** At 90 seconds, it now displays 2 minutes instead of 1. Rounding counts an unfinished minute as complete. [duration.py:4, supplied diff](/home/eriksalt/proj/skills/.work-items/correctness-review/experiments/second.md:14)\n\n## 3\n\nNo correctness findings in the reviewed changes.\n\n## 4\n\n1. **Changing filters during a search can crash the campaign screen.** Switching from Active to All with a matching search refreshes the table twice, first with the search applied and then with it cleared. A queued highlight from the first refresh can reference a row removed by the second. The highlight handler reads that deleted row without checking whether it still exists. [campaigns.py:133–160](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:133)\n\n2. **An empty results table still offers to select the previous campaign.** After highlighting a campaign, entering a search with no matches clears every row but leaves the campaign name in the footer. Only a subsequent row highlight updates that name, and an empty table has no row to highlight. [campaigns.py:74–84](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:74), [campaigns.py:156–164](/tmp/cr-review-CgVsio7J/four/apps/tablesage-tui/src/tablesage_tui/screens/campaigns.py:156)\n\nBoth findings are inferred from source analysis. The queued-event failure depends on Textual’s event delivery behavior, which was unavailable for verification in the supplied source."
+  }
+}

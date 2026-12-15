@@ -1,0 +1,3 @@
+interface:
+  display_name: "Correctness Review"
+  short_description: "Find and explain defects in changed or staged code"
