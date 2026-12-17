@@ -1,90 +1,62 @@
 ---
 name: borrowing-brilliance
-description: Develops creative solution kernels through an interview, problem abstraction, and researched analogies from near, adjacent, and far domains. Use when the user wants to apply Borrowing Brilliance, explore solutions through analogy, or systematically borrow mechanisms from other fields. Intended for discovering possibilities before detailed solution design.
+description: Develops creative solution kernels and cross-domain synthesis in a single pass by abstracting a problem and researching analogies across near, adjacent, and far domains. Use when the user wants to apply Borrowing Brilliance, explore solutions through analogy, or borrow mechanisms from other fields before detailed solution design.
 ---
 
 # Borrowing Brilliance
 
-Help the user discover concrete possibilities by borrowing mechanisms from other domains. Follow six stages: frame, abstract, choose domains, extract, combine, and synthesize. Complete the last three for one domain at a time, incorporating the user's reaction before exploring the next.
+Discover concrete possibilities by borrowing operative mechanisms from other domains and combining them into an integrated approach. Run as a **single-throw** operation: once the problem is framed, execute abstraction, domain selection, research, translation, and cross-domain synthesis in one pass without stopping for mid-process approvals.
 
-A **solution kernel** is the smallest coherent description of how an idea could solve the framed problem: its organizing mechanism, how it would work in a concrete situation, and the benefit it could create. It is an exploratory possibility, not a specification or validated solution.
+A **solution kernel** is the smallest coherent description of how a borrowed mechanism could solve the framed problem: its organizing mechanism, how it works in a concrete situation, and the benefit it creates. It is an exploratory possibility, not a specification or validated solution.
 
-## Conversation rhythm
+## 1. Frame the problem
 
-- Start from the context already provided. Read relevant supplied material selectively; do not make the user repeat information or conduct a broad repository scan.
-- Interview one focused question at a time. Choose questions that change the frame or unlock exploration. Offer a working interpretation or recommendation when useful, without inventing answers about the user's situation.
-- Keep turns conversational and manageable. Label alternatives so the user can refer to them easily. Explain your recommendation and leave room for disagreement.
-- Agree on the frame, then the working abstraction, then the borrowing domains before proceeding to dependent work. Use agreement already expressed; do not repeatedly reconfirm settled choices. Follow an explicit request to delegate choices or change the pace.
-- Track the current frame, working abstraction, reserve abstractions, selected domains and their exploration status, kernels, and user reactions within the conversation. Distinguish your recommendations from the user's preferences.
-- Feedback can change the frame, abstraction, or remaining domains. Briefly explain meaningful changes and revisit only the affected work.
+Start from context already provided; read relevant supplied material selectively rather than scanning the whole repository. Establish **who needs what change, in which situation, despite which obstacle, within which constraints**, distinguishing observations from assumptions and outcomes from proposed solutions.
 
-## 1. Frame through an interview
+Only pause to ask clarifying questions when the starting prompt is too sparse to form a workable frame; ask concise, high-leverage questions together in one turn, then proceed straight through the remaining stages once answered. When context is already sufficient, form the frame directly and continue without asking.
 
-Establish who experiences the problem, a concrete situation in which it occurs, the desired change, and meaningful constraints. Separate observations from assumptions and distinguish an outcome from a proposed solution. If the user starts with an idea, explore the problem or opportunity it addresses without discarding what interests them about it.
+## 2. Abstract the problem
 
-Move up to the broader purpose or down to a specific obstacle when the scope seems unhelpful. Ask only enough to establish a useful starting point; this is not exhaustive requirements gathering.
+Formulate 2–3 meaningfully different domain-free descriptions of the underlying problem that preserve its core tensions, relationships, and constraints (avoid vague slogans like "improve communication"). Choose one **working abstraction** that opens the richest space of mechanisms and note the others briefly as reserve abstractions.
 
-Reflect back a compact frame: **who needs what change, in which situation, despite which obstacle, within which constraints**. Name important uncertainties and refine the frame with the user before abstracting it.
+## 3. Select borrowing domains
 
-## 2. Propose and refine abstractions
-
-Offer a small set of meaningfully different descriptions of the underlying problem without its domain-specific vocabulary. Preserve the relationships, tensions, and constraints that make the problem difficult. Explain what each abstraction reveals and which kinds of mechanisms it might help us find.
-
-For example, "new team members keep asking where decisions were made" might become "help newcomers recover the context behind existing choices" or "route a question to the right source without interrupting everyone." These invite different borrowing domains; "improve communication" loses too much structure.
-
-Recommend one working abstraction and iterate until the user is satisfied. Keep promising alternatives in reserve. Reopen them when exploration provides a reason, rather than pursuing every abstraction at once.
-
-## 3. Propose and select borrowing domains
-
-Using the working abstraction, propose a manageable set spanning three distances relative to the user's context:
+Using the working abstraction, select a focused set of domains (typically 3, spanning all three distances) where each candidate has a clear comparable problem and a distinct mechanism worth investigating:
 
 - **Near:** peers or familiar systems handling much the same problem.
 - **Adjacent:** another field or activity with a similar structure but different conventions.
-- **Far:** a distant setting, such as nature, science, art, games, or history, with a potentially useful structural analogy.
+- **Far:** a distant setting — such as nature, medicine, science, games, art, or history — with a structural analogy.
 
-For each candidate, identify the comparable problem, the mechanism or question worth investigating, and why this domain could offer something distinct. A domain name alone is insufficient. Present unverified mechanisms as research leads, not established facts; verify niche factual claims before asserting them.
+Verify niche leads during research rather than treating assumptions as established facts.
 
-Recommend a starting set and order, then let the user add, remove, replace, or reorder domains. The proposal should span the three distances; the user's final selection need not satisfy a quota. Research and develop each selected domain as we reach it, rather than presenting kernels for all domains at once.
+## 4. Research and extract mechanisms
 
-## 4. Extract a mechanism from the current domain
+For each selected domain, perform a short, focused online research pass to ground a concrete example in primary sources or authoritative descriptions. Extract the **operative structure** — the source problem, the mechanism (rules, incentives, feedback loops, constraints), why it works, and the conditions it depends on — rather than surface vocabulary. Cite links beside the factual claims they support, and clearly separate sourced observations from your own interpretation.
 
-Perform a short, focused online research pass for a concrete example in this domain. Prefer primary sources or authoritative descriptions that explain how the mechanism works. Follow enough evidence to understand the mechanism and its relevant limitations; avoid turning the session into an exhaustive literature review.
+If sources fail to substantiate a lead, pick a better example within that domain or report the gap honestly. If web search or browsing is unavailable, disclose that limit upfront and label mechanisms explicitly as unverified hypotheses rather than implying research occurred.
 
-Identify the source problem, the mechanism used to address it, why it works, and the conditions it depends on. Extract relationships, rules, feedback, incentives, or other operative structure rather than surface appearance or vocabulary. Cite links beside the factual claims they support.
+## 5. Translate into per-domain kernels
 
-Separate sourced observations from your interpretation and proposed adaptation. If sources do not substantiate the mechanism, say so and seek a better example within the domain. If browsing is unavailable, disclose that limit and ask whether to proceed provisionally from clearly labeled hypotheses or wait for source material; do not imply research occurred.
+Map each domain's mechanism onto the framed problem: identify corresponding actors, resources, and constraints, what must adapt, and what to leave behind. State the causal link explicitly (**this mechanism changes X, which could produce Y**) and name the main open assumption or mismatch.
 
-## 5. Combine and translate into the user's context
+For a weak analogy, report the researched mechanism briefly and show where the mapping breaks rather than forcing a kernel.
 
-Map the source mechanism onto the framed problem: which actors, resources, actions, constraints, or relationships correspond? Identify what must change for the mechanism to make sense here, and what should be left behind. Combine the borrowed mechanism with the user's situation, goals, and constraints.
+## 6. Synthesize across domains
 
-Make the causal connection explicit: **this mechanism could change this behavior or relationship, which could produce this desired effect**. Note the most consequential assumption or mismatch. An analogy helps generate a possibility; evidence that it works in the source domain does not validate the adaptation.
+Combine the strongest borrowed mechanisms across the investigated domains into an integrated approach (or a small set of contrasting combinations when promising mechanisms pull in different directions). Show how the mechanisms reinforce or compensate for each other, what trade-offs remain, and which assumptions still require validation.
 
-If the analogy is weak, briefly show the mechanism and where the mapping breaks. Recommend moving on and give the user room to identify something worth retaining. Do not force a kernel or keep repairing the analogy unless the user wants to pursue it.
+## Report format
 
-By default, combine each domain's mechanism with the original problem. Combining mechanisms across different borrowing domains is an optional later exploration when the user requests it.
+Deliver all findings in a single scannable report in the conversation (create files or artifacts only when requested):
 
-## 6. Synthesize a solution kernel and invite a reaction
+- **Frame & Working Abstraction:** the compact frame, chosen working abstraction, and brief reserve abstractions.
+- **Investigated Domains:** for each domain (labeled Near / Adjacent / Far):
+  - **Borrowed mechanism:** concrete example, how it works, and source links.
+  - **Transfer & Kernel:** correspondences, adaptations, the core idea in a brief concrete scenario, and the main open assumption (or, if weak, where the mapping breaks).
+- **Cross-Domain Synthesis:** how the best mechanisms combine into an integrated approach, remaining trade-offs, and key unvalidated assumptions.
 
-For a promising analogy, propose one main kernel. Add a second only when the source suggests a substantially different approach. Extraction, combination, and synthesis can appear together in one concise response; they do not each require a separate confirmation.
-
-Give the user enough to react to:
-
-- **Borrowed mechanism:** the specific example, how it works, and its source.
-- **Transfer:** the important correspondences and adaptations to the user's problem.
-- **Kernel:** the central idea and a brief scenario showing how someone would experience it and why it might help.
-- **Open assumption:** the main uncertainty or place the analogy could break.
-
-Use these as content requirements, not a rigid presentation template. Keep research detail proportionate and make the proposed solution tangible. Avoid feature inventories, implementation plans, rankings, or formal evaluation.
-
-Ask one focused reaction question about the kernel's most meaningful choice, promise, or mismatch, then wait. Refine within this domain if the user wants to; otherwise carry their reaction into the next selected domain. A positive reaction does not automatically require a separate permission question before continuing. If their intent is unclear, ask whether they want to stay with this kernel or explore the next domain.
-
-## Finish with the promising kernels
-
-When the selected domains are explored, or the user wants to stop, give a compact recap of the kernels they found promising. Include each kernel's borrowed mechanism and the user's meaningful reactions or adaptations. Preserve uncertainty and do not label an idea endorsed merely because you proposed it. If none resonated, say so briefly rather than manufacturing a shortlist.
-
-Leave the user to choose what to develop further. Detailed design, systematic evaluation, and cross-domain recombination are separate follow-on work. Keep the session and recap in the conversation; create files or other artifacts only when requested.
+Keep research detail proportionate and concrete; leave detailed design and formal evaluation to follow-on work.
 
 ## Basis
 
-This is an interactive adaptation inspired by David Kord Murray's *Borrowing Brilliance*, not a reproduction of the book's six stages. Its scope is framing and analogy-based discovery through solution kernels; it does not require simulated subconscious incubation or the book's later judging and enhancing stages. See [the publisher's overview](https://www.penguinrandomhouse.com/books/304339/borrowing-brilliance-by-david-kord-murray/) and [Murray's explanation of the method](https://cdn.porchlightbooks.com/legacyassets/system/manifestos/pdfs/000/000/339/original/63.02.BorrowingBrilliance.pdf) for background, not required reading during each session.
+Inspired by David Kord Murray's *Borrowing Brilliance*, adapted as a single-pass analogy research and synthesis method rather than a reproduction of the book's six stages. See [the publisher's overview](https://www.penguinrandomhouse.com/books/304339/borrowing-brilliance-by-david-kord-murray/) and [Murray's explanation of the method](https://cdn.porchlightbooks.com/legacyassets/system/manifestos/pdfs/000/000/339/original/63.02.BorrowingBrilliance.pdf) for background.
