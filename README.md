@@ -2,19 +2,63 @@
 
 Shared skills for Claude Code, Codex, Gemini CLI, and Antigravity.
 
-## Structure
+## Categories at a glance
 
-```
+```text
 skills/
-  development/       # coding, debugging, architecture
-  engineering/       # project setup and conversational work-item tracking
-  brainstorming/     # idea exploration, refinement, and development
-  personal/          # personal productivity
-  util/              # documentation and skill creation
+  work-items/        # .work-items/ project workflow and tracking
+  development/       # code review and technical spikes
+  thinking/          # ideation, refinement, and qualitative quality rubrics
+  session-steering/  # live conversation repair and thread re-orientation
+  documentation/     # synthesizing discussions, product briefs, and researched writing
+  meta/              # creating skills and writing instructions for agents
 scripts/
   install.sh         # one-time setup per machine
   update.sh          # pull latest + refresh copies and remove retired skills
 ```
+
+### Category boundaries
+
+- **[`work-items/`](skills/work-items/):** Setting up and running the `.work-items/` conversational tracking workflow. Works standalone; pairs well with `thinking/` (`define-rubric`, `flesh-out`, `workshop`) and `documentation/` (`document-this`).
+- **[`development/`](skills/development/):** Code-level review and pre-build technical spike discovery/specification. For work-item tracking, see `work-items/`.
+- **[`thinking/`](skills/thinking/):** Problem framing, cross-domain analogies, iterative idea refinement, and defining qualitative rubrics. For product brief documents, see `documentation/`.
+- **[`session-steering/`](skills/session-steering/):** Steering live human–agent threads—clarifying ambiguity, resetting a misfire, or re-orienting on a paused thread. For loading a specific tracked work item, see `work-items/`.
+- **[`documentation/`](skills/documentation/):** Turning discussions, interviews, or research into durable human-facing documents and long-form writing. For agent-facing instruction docs (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`), see `meta/`.
+- **[`meta/`](skills/meta/):** Authoring agent skills and writing reliable instructions consumed by AI agents.
+
+## Skill catalog
+
+### `work-items/`
+- [`setup-project`](skills/work-items/setup-project/SKILL.md) — Initialize or repair `.work-items/workflow.md`, root `WORK-ITEMS.md`, `.agent_context.md`, and agent pointer files.
+- [`setup-workitem`](skills/work-items/setup-workitem/SKILL.md) — Register a new work item (folder + `registered` index row, no premature docs).
+- [`load-workitem`](skills/work-items/load-workitem/SKILL.md) — Focus the conversation on a tracked work item and load its saved docs into context.
+- [`list-open-workitems`](skills/work-items/list-open-workitems/SKILL.md) — List all non-complete work items with their canonical statuses and folder links.
+- [`update-workitem`](skills/work-items/update-workitem/SKILL.md) — Save rubrics, evaluations, ideas, intents, plans, or progress and keep tracking statuses in sync.
+
+### `development/`
+- [`correctness-review`](skills/development/correctness-review/SKILL.md) — Review staged or changed code strictly for real, validated correctness bugs without modifying code.
+- [`find-spikes`](skills/development/find-spikes/SKILL.md) — Surface high-uncertainty technical, design, or product risks worth investigating before committing to a build.
+- [`spec-spike`](skills/development/spec-spike/SKILL.md) — Write a self-contained spike specification (`spikes/<slug>/spec.md`) for an agent to execute and document learnings.
+
+### `thinking/`
+- [`borrowing-brilliance`](skills/thinking/borrowing-brilliance/SKILL.md) — Abstract a problem and research structural analogies across near, adjacent, and far domains in a single pass.
+- [`flesh-out`](skills/thinking/flesh-out/SKILL.md) — Challenge assumptions, simplify design, and stress-test a product or feature idea in conversation.
+- [`workshop`](skills/thinking/workshop/SKILL.md) — Iteratively strengthen an idea through structured refinement rounds using qualitative dimensions.
+- [`define-rubric`](skills/thinking/define-rubric/SKILL.md) — Collaboratively define distinct qualitative quality dimensions (without scores or anchors) for an idea or work item.
+
+### `session-steering/`
+- [`clarify-meaning`](skills/session-steering/clarify-meaning/SKILL.md) — Ask targeted questions about ambiguous wording in what you just said so both sides mean the same thing.
+- [`wait-what`](skills/session-steering/wait-what/SKILL.md) — Stop when the agent's last message did not land and make it re-pitch clearly.
+- [`where-were-we`](skills/session-steering/where-were-we/SKILL.md) — Re-orient on a paused thread or work item in ~15 seconds by reconciling chat history, work-item docs, and current repo state.
+
+### `documentation/`
+- [`document-this`](skills/documentation/document-this/SKILL.md) — Synthesize a discussion or supplied material into a durable standalone markdown document.
+- [`write-product-brief`](skills/documentation/write-product-brief/SKILL.md) — Interview and draft a concise whole-product decision-filter brief with a qualitative product rubric.
+- [`content-research-writer`](skills/documentation/content-research-writer/SKILL.md) — Collaborative partner for researching, outlining, citing, and drafting articles, tutorials, newsletters, or technical docs.
+
+### `meta/`
+- [`skill-creator`](skills/meta/skill-creator/SKILL.md) — Guide and tooling for creating, structuring, and validating new agent skills.
+- [`writing-for-agents`](skills/meta/writing-for-agents/SKILL.md) — Craft reference for writing predictable documents consumed by agents (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`, pointer docs).
 
 ## Bootstrap a new machine
 
@@ -43,8 +87,8 @@ directly to managed installed copies are overwritten on the next install.
 Install just one group or agent:
 
 ```bash
-./scripts/install.sh --category engineering
-./scripts/install.sh --agent codex --category engineering
+./scripts/install.sh --category work-items
+./scripts/install.sh --agent codex --category development
 ./scripts/install.sh --agent antigravity
 ```
 
@@ -56,27 +100,26 @@ Installation locations follow the official [Claude Code](https://code.claude.com
 [Gemini CLI](https://geminicli.com/docs/cli/skills/), and
 [Antigravity](https://antigravity.google/docs/skills) documentation.
 
-## Engineering workflow
+## Work-items workflow
 
-- `setup-project`: creates `.work-items/workflow.md`, an empty root `WORK-ITEMS.md`,
+The `work-items/` skills run a lightweight, git-friendly conversational engineering workflow:
+
+- `setup-project` creates `.work-items/workflow.md`, an empty root `WORK-ITEMS.md`,
   and `.agent_context.md` for your project-specific instructions. `CLAUDE.md` and
   `GEMINI.md` import `.agent_context.md` every turn; all three agent files point
   to the workflow for work-item activity. `AGENTS.md` directs Codex to read the
   context before starting work. Repeat setup preserves existing context, workflow customizations,
   and work items.
-- `setup-workitem`: creates an item folder and a `registered` master-list entry,
+- `setup-workitem` creates an item folder and a `registered` master-list entry,
   without creating `item.md`, an intent, or placeholders.
-- `load-workitem`: selects an item as the conversation's focus and reads its saved
+- `load-workitem` selects an item as the conversation's focus and reads its saved
   documentation into context; asks which item to load when none is specified.
-- `list-open-workitems`: lists all items whose status is not `complete`, including
+- `list-open-workitems` lists all items whose status is not `complete`, including
   registration-only items, with their current statuses and folder links.
-- `define-rubric` (optional): develops distinct qualitative quality dimensions and
-  concise descriptions of what each values, without scores or anchor points. Once approved, the
-  rubric is saved in the item's `intent.md` (created if needed). Without one,
-  `workshop` derives its own qualitative rubric.
-- `update-workitem`: saves rubrics/evaluations/ideas/intents/phased plans/progress,
-  manages current-activity statuses, and lists or resumes work. Existing skills
-  such as `workshop`, `flesh-out`, and `document-this` remain useful for the discussion.
+- `update-workitem` saves rubrics/evaluations/ideas/intents/phased plans/progress,
+  manages current-activity statuses, and lists or resumes work. Complementary skills
+  such as `define-rubric`, `workshop`, `flesh-out` (`thinking/`), and `document-this`
+  (`documentation/`) remain useful for the discussion and synthesis.
 
 In a new project's AI conversation, ask `Use setup-project here`. After exploring
 an idea, ask `Use update-workitem to save this idea`. You can clear context and
@@ -112,5 +155,6 @@ Both scripts accept the same `--agent` and `--category` filters.
 
 1. Create a directory under `skills/<category>/<skill-name>/`
 2. Add a `SKILL.md` with the skill instructions
-3. Run `./scripts/install.sh` (or it will be picked up on next `update.sh`)
-4. Commit and push
+3. Update the catalog in `README.md`
+4. Run `./scripts/install.sh` (or it will be picked up on next `update.sh`)
+5. Commit and push

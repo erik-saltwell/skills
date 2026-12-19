@@ -1,9 +1,9 @@
 ---
-name: product-brief
+name: write-product-brief
 description: Creates a concise whole-product brief and qualitative product rubric for personal or open-source projects through a focused, candid interview. Use when defining a new product from the ground up, clarifying a product concept into a decision-filter brief, or revising an existing product brief.
 ---
 
-# Product Brief
+# Write Product Brief
 
 Create a concise whole-product brief that serves as a **decision filter** for a personal or open-source project. The goal is to elicit, clarify, and faithfully document the concept in the user's head—while pushing back on weak assumptions and sharpening fuzzy edges—so future design, scope, and implementation choices have a clear compass.
 

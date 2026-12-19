@@ -1,9 +1,9 @@
 ---
-name: catch-up
-description: Re-orient the user on a paused thread or work item with minimal cognitive load, reconciling conversation history against saved work-item docs and current repo state. Use when the user asks to catch up, asks where a thread or work item stands, or returns after a break.
+name: where-were-we
+description: Re-orient the user on a paused thread or work item with minimal cognitive load, reconciling conversation history against saved work-item docs and current repo state. Use when the user asks "where were we?", asks to catch up, asks where a thread or work item stands, or returns after a break.
 ---
 
-# Catch Up
+# Where Were We
 
 Get the user back into flow on a cold thread or paused work item in ~15 seconds, with enough decision-active context to act immediately and clear pointers to pull deeper detail in one move.
 

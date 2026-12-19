@@ -5,7 +5,7 @@ Notes and reading guide for designing a whole-product brief skill.
 ## Agreed Context
 
 - **Scope:** Whole-product brief (defining a product from the ground up).
-- **Success criteria:** A qualitative product rubric in the style of [define-rubric](../skills/engineering/define-rubric/SKILL.md) (independent qualitative dimensions describing what success values, assessed in words—not measurable metrics like MAU or churn).
+- **Success criteria:** A qualitative product rubric in the style of [define-rubric](../skills/thinking/define-rubric/SKILL.md) (independent qualitative dimensions describing what success values, assessed in words—not measurable metrics like MAU or churn).
 - **Interview style:** Primarily focused on eliciting, clarifying, and documenting the concept already in the user's head, while pushing back on assumptions and offering critiques or suggestions for improvement.
 
 ---
@@ -70,7 +70,7 @@ Ordered from *Why* → *Who* → *What* → *What Good Looks Like* → *Boundari
    - *Why:* Connects the problem to a concrete, shared mental model without prematurely becoming a spec.
 
 5. **Product Rubric (Qualitative Dimensions of Success)**
-   - A small set of independent qualitative dimensions describing what *great* looks like for this specific product—each with a concise description of what it values, judged in words (no scores, scales, anchors, or metrics, matching [define-rubric](../skills/engineering/define-rubric/SKILL.md)).
+   - A small set of independent qualitative dimensions describing what *great* looks like for this specific product—each with a concise description of what it values, judged in words (no scores, scales, anchors, or metrics, matching [define-rubric](../skills/thinking/define-rubric/SKILL.md)).
    - *Why:* Acts as the brief's compass for evaluating future ideas, designs, and builds.
 
 6. **Product Principles & Tradeoffs** *(optional, or folded into Concept/Rubric if light)*

@@ -26,4 +26,4 @@ Rubric definition is optional and is not a workflow stage. Invoking it does not 
 
 A standalone discussion can define a rubric without creating a work item. Saving does not start assessment or later stages.
 
-See [the skill](../skills/engineering/define-rubric/SKILL.md) for operating instructions and [the project workflow template](../skills/engineering/setup-project/assets/workflow.md) for record conventions.
+See [the skill](../skills/thinking/define-rubric/SKILL.md) for operating instructions and [the project workflow template](../skills/work-items/setup-project/assets/workflow.md) for record conventions.
