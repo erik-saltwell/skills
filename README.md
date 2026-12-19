@@ -9,6 +9,7 @@ skills/
   work-items/        # .work-items/ project workflow and tracking
   development/       # code review and technical spikes
   thinking/          # ideation, refinement, and qualitative quality rubrics
+  prompting/         # pushing draft prompts in altitude, depth, or range
   session-steering/  # live conversation repair and thread re-orientation
   documentation/     # synthesizing discussions, product briefs, and researched writing
   meta/              # creating skills and writing instructions for agents
@@ -21,7 +22,8 @@ scripts/
 
 - **[`work-items/`](skills/work-items/):** Setting up and running the `.work-items/` conversational tracking workflow. Works standalone; pairs well with `thinking/` (`define-rubric`, `flesh-out`, `workshop`) and `documentation/` (`document-this`).
 - **[`development/`](skills/development/):** Code-level review and pre-build technical spike discovery/specification. For work-item tracking, see `work-items/`.
-- **[`thinking/`](skills/thinking/):** Problem framing, cross-domain analogies, iterative idea refinement, and defining qualitative rubrics. For product brief documents, see `documentation/`.
+- **[`thinking/`](skills/thinking/):** Problem framing, cross-domain analogies, outside-discipline methods, iterative idea refinement, and defining qualitative rubrics. For upgrading a draft prompt, see `prompting/`; for product brief documents, see `documentation/`.
+- **[`prompting/`](skills/prompting/):** Rewriting draft prompts to be more ambitious along altitude, depth, or cross-disciplinary range. For live mid-thread steering, see `session-steering/`; for persistent agent instructions (`SKILL.md`, `AGENTS.md`), see `meta/`.
 - **[`session-steering/`](skills/session-steering/):** Steering live human–agent threads—clarifying ambiguity, resetting a misfire, or re-orienting on a paused thread. For loading a specific tracked work item, see `work-items/`.
 - **[`documentation/`](skills/documentation/):** Turning discussions, interviews, or research into durable human-facing documents and long-form writing. For agent-facing instruction docs (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`), see `meta/`.
 - **[`meta/`](skills/meta/):** Authoring agent skills and writing reliable instructions consumed by AI agents.
@@ -42,9 +44,15 @@ scripts/
 
 ### `thinking/`
 - [`borrowing-brilliance`](skills/thinking/borrowing-brilliance/SKILL.md) — Abstract a problem and research structural analogies across near, adjacent, and far domains in a single pass.
+- [`consult-disciplines`](skills/thinking/consult-disciplines/SKILL.md) — Surface real-world craft and red-team disciplines, apply their named tools and processes to a problem without roleplay, and recommend runnable checks.
 - [`flesh-out`](skills/thinking/flesh-out/SKILL.md) — Challenge assumptions, simplify design, and stress-test a product or feature idea in conversation.
 - [`workshop`](skills/thinking/workshop/SKILL.md) — Iteratively strengthen an idea through structured refinement rounds using qualitative dimensions.
 - [`define-rubric`](skills/thinking/define-rubric/SKILL.md) — Collaboratively define distinct qualitative quality dimensions (without scores or anchors) for an idea or work item.
+
+### `prompting/`
+- [`push-prompt-altitude`](skills/prompting/push-prompt-altitude/SKILL.md) — Walk a draft prompt up an abstraction ladder from executing an artifact to driving downstream decisions or a durable workflow.
+- [`push-prompt-depth`](skills/prompting/push-prompt-depth/SKILL.md) — Make a draft prompt deeper rather than bigger with expert methods, rawest source material, real instruments, and an external runnable judge.
+- [`push-prompt-range`](skills/prompting/push-prompt-range/SKILL.md) — Strip deliverable nouns into verbs, recruit production and red-team outside disciplines, and encode their concrete methods without roleplay.
 
 ### `session-steering/`
 - [`clarify-meaning`](skills/session-steering/clarify-meaning/SKILL.md) — Ask targeted questions about ambiguous wording in what you just said so both sides mean the same thing.
