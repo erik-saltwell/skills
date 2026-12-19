@@ -1,6 +1,6 @@
 ---
 name: consult-disciplines
-description: Identify real-world craft and red-team disciplines with proven tools, techniques, or processes for a problem and apply their concrete methods to it without roleplay. Use when asking what disciplines could help solve or evaluate a problem, looking for rigorous methods outside the default field, or choosing runnable tests and audits.
+description: Apply tools, techniques, and processes from outside craft and red-team disciplines. Use when asked to consult other disciplines.
 ---
 
 # Consult Disciplines
@@ -17,10 +17,10 @@ Strip away the default field or deliverable label and restate the core job, audi
 
 ## 2. Select 4–6 outside disciplines
 
-Using the verb reframe, pick **4–6 genuinely distinct real-world disciplines** outside the obvious default field:
+Treat the stakes as decisive and skip safe or merely adjacent picks. Using the verb reframe, pick **4–6 genuinely distinct real-world disciplines** outside the obvious default field:
 
 - **Craft / diagnostic disciplines (3–4):** fields with established, named tools, tests, protocols, or processes for solving or evaluating this class of problem.
-- **Adversarial / red-team disciplines (1–2):** fields trained to falsify claims, expose blind spots, or break systems under stress.
+- **Adversarial / red-team disciplines (1–2):** fields trained to falsify claims, expose blind spots, or evaluate or break the solutions and systems under consideration.
 
 Omit disciplines that simply repeat the default field already implied by the problem unless a specific sub-method is routinely overlooked.
 
@@ -35,9 +35,9 @@ For each discipline, lay out two things:
 
 *Completion criterion:* every entry describes executable methods and concrete findings that would still make complete sense if the discipline's job title were deleted.
 
-## 4. Recommend 2–3 runnable next moves
+## 4. Recommend 3–6 runnable next moves
 
-Pick the **2–3 highest-leverage methods** from the list that can actually be executed right now—favoring independent checks, runnable scripts, structured audits, or blind outside-judge tests over self-grading—and state briefly how to run each one.
+Pick the **3–6 highest-leverage methods** from the list that can actually be executed right now—favoring independent checks, runnable scripts, structured audits, or blind outside-judge tests over self-grading—and state briefly how to run each one.
 
 Wait for the user to choose before running them unless they already asked you to execute.
 
@@ -49,7 +49,7 @@ Deliver one scannable response:
 - **Core Job (in verbs):** one-sentence reframe.
 - **Craft & Diagnostic Disciplines:** numbered entries with named methods and concrete application here.
 - **Adversarial / Red-Team Disciplines:** numbered entries with named methods and concrete application here.
-- **Runnable Now:** 2–3 concrete tests or audits ready to execute on confirmation.
+- **Runnable Now:** 3–6 concrete tests or audits ready to execute on confirmation.
 
 ## Basis
 
