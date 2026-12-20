@@ -1,7 +1,6 @@
 ---
 name: clarify-meaning
-description: "Ask about ambiguous wording in what I've said, so we mean the same thing."
-disable-model-invocation: true
+description: Clarify consequential ambiguous wording in what the user already said so both sides share the same meaning. Use only when the user invokes it by name, asks to clarify wording, or another skill calls for a meaning check.
 ---
 
 # Clarify Meaning
