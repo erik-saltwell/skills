@@ -11,7 +11,7 @@ Widen a prompt beyond its default discipline by reframing the job into verbs, lo
 
 Take the draft prompt or task from the user's message or current conversation. Ask one concise clarifying question only if the task itself is missing.
 
-**Check fit first:** Widening range fits multi-dimensional or high-stakes tasks where outside craft and independent scrutiny both pay off. If the task is narrow deterministic work (a single-file bug fix, a mechanical transform), trivial and easily reversible, or pure taste-driven work where outside analytical machinery harms the artifact, explain why in two lines, redirect (`push-prompt-depth`, `push-prompt-altitude`, or keeping the prompt lean), and stop.
+**Check fit first:** Widening range fits multi-dimensional or high-stakes tasks where outside craft and independent scrutiny both pay off. If the task is narrow deterministic work (a single-file bug fix, a mechanical transform), trivial and easily reversible, or pure taste-driven work where outside analytical machinery harms the artifact, explain why in two lines, redirect (`push-prompt-depth`, `refine-goal`, or keeping the prompt lean), and stop.
 
 Rewrite deliverable nouns ("a QBR deck", "a migration plan") as the concrete **verbs, audience, and human or system shift** required. When the draft is already verb-framed, sharpen the verb and tightest constraint directly instead of inventing a noun to strip.
 

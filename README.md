@@ -9,7 +9,7 @@ skills/
   work-items/        # .work-items/ project workflow and tracking
   development/       # code review and technical spikes
   thinking/          # ideation, refinement, and qualitative quality rubrics
-  prompting/         # upgrading draft prompts (altitude, depth, range, unreasonable reframes) and blind triangle testing
+  prompting/         # refining goals, upgrading draft prompts (depth, range, unreasonable reframes), and blind triangle testing
   session-steering/  # live conversation repair and thread re-orientation
   documentation/     # synthesizing discussions, product briefs, and researched writing
   meta/              # creating skills and writing instructions for agents
@@ -23,7 +23,7 @@ scripts/
 - **[`work-items/`](skills/work-items/):** Setting up and running the `.work-items/` conversational tracking workflow. Works standalone; pairs well with `thinking/` (`define-rubric`, `flesh-out`, `workshop`) and `documentation/` (`document-this`).
 - **[`development/`](skills/development/):** Code-level review and pre-build technical spike discovery/specification. For work-item tracking, see `work-items/`.
 - **[`thinking/`](skills/thinking/):** Problem framing, cross-domain analogies, outside-discipline methods, iterative idea refinement, and defining qualitative rubrics. For upgrading a draft prompt, see `prompting/`; for product brief documents, see `documentation/`.
-- **[`prompting/`](skills/prompting/):** Rewriting draft prompts to be more ambitious along altitude, depth, cross-disciplinary range, or concrete unreasonable reframes, and blindly triangle-testing prompt or skill edits. For live mid-thread steering, see `session-steering/`; for persistent agent instructions (`SKILL.md`, `AGENTS.md`), see `meta/`.
+- **[`prompting/`](skills/prompting/):** Collaboratively refining goals before prompt crafting, rewriting draft prompts to be more ambitious along depth, cross-disciplinary range, or concrete unreasonable reframes, and blindly triangle-testing prompt or skill edits. For live mid-thread steering, see `session-steering/`; for persistent agent instructions (`SKILL.md`, `AGENTS.md`), see `meta/`.
 - **[`session-steering/`](skills/session-steering/):** Steering live human–agent threads—clarifying ambiguity, resetting a misfire, or re-orienting on a paused thread. For loading a specific tracked work item, see `work-items/`.
 - **[`documentation/`](skills/documentation/):** Turning discussions, interviews, or research into durable human-facing documents and long-form writing. For agent-facing instruction docs (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`), see `meta/`.
 - **[`meta/`](skills/meta/):** Authoring agent skills and writing reliable instructions consumed by AI agents.
@@ -51,9 +51,9 @@ scripts/
 
 ### `prompting/`
 - [`make-prompt-unreasonable`](skills/prompting/make-prompt-unreasonable/SKILL.md) — Interview for the true goal, run `clarify-meaning`, and iteratively workshop a concrete unreasonable problem reframe with inviolable floor invariants.
-- [`push-prompt-altitude`](skills/prompting/push-prompt-altitude/SKILL.md) — Walk a draft prompt up an abstraction ladder from executing an artifact to driving downstream decisions or a durable workflow.
 - [`push-prompt-depth`](skills/prompting/push-prompt-depth/SKILL.md) — Make a draft prompt deeper rather than bigger with expert methods, rawest source material, real instruments, and an external runnable judge.
 - [`push-prompt-range`](skills/prompting/push-prompt-range/SKILL.md) — Check fit, reframe into verbs while locking the floor, recruit outside craft and red-team methods without roleplay, and package bounded separate passes.
+- [`refine-goal`](skills/prompting/refine-goal/SKILL.md) — Collaboratively interview the user with contrasts and an adversarial backbrief to uncover latent or higher-order goals and capture high-level intent before crafting a prompt.
 - [`triangle-test`](skills/prompting/triangle-test/SKILL.md) — User-invoked blind headless triangle test (`claude`, `codex`, `agy`) for verifying whether a prompt or skill edit produces a perceptible, better behavioral change above run-to-run noise.
 
 ### `session-steering/`

@@ -5,7 +5,7 @@ description: Interactively reframe a prompt or goal into a concrete unreasonable
 
 # Make Prompt Unreasonable
 
-Reframe an existing prompt or goal into a concrete, unreasonable challenge that structurally invalidates safe incremental solutions and forces an LLM into radical problem-solving. Focus strictly on **problem reframing**; leave abstraction shifts, expert tooling, and outside disciplines to `push-prompt-altitude`, `push-prompt-depth`, and `push-prompt-range`.
+Reframe an existing prompt or goal into a concrete, unreasonable challenge that structurally invalidates safe incremental solutions and forces an LLM into radical problem-solving. Focus strictly on **problem reframing**; leave goal discovery, expert tooling, and outside disciplines to `refine-goal`, `push-prompt-depth`, and `push-prompt-range`.
 
 Run interactively across turns. Complete each step with the user before advancing to the next.
 
@@ -78,7 +78,7 @@ Once the user locks the goal, deliver one clean closing response with two parts:
    - the inviolable **`floor`** invariants, and
    - an **`honesty valve`**: exhaust radical, structural approaches first and keep every `floor` invariant intact; only if a demonstrable physical, mathematical, or platform ceiling blocks the exact target, prove that limit with concrete evidence and deliver the closest verified breakthrough.
 
-Close by noting that the rewritten prompt can be composed with `push-prompt-altitude`, `push-prompt-depth`, or `push-prompt-range` if the user also wants to adjust abstraction level, expert tooling, or cross-disciplinary methods.
+Close by noting that the rewritten prompt can be composed with `refine-goal`, `push-prompt-depth`, or `push-prompt-range` if the user also wants to revisit high-level intent, expert tooling, or cross-disciplinary methods.
 
 *Completion criterion:* the user receives the locked goal, `floor`, and a ready-to-run rewritten prompt that needs no manual patching.
 
