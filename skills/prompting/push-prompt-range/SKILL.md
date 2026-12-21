@@ -1,56 +1,71 @@
 ---
 name: push-prompt-range
-description: Upgrade a draft prompt by stripping deliverable nouns into verbs, recruiting production and red-team outside disciplines, and encoding their concrete methods without roleplay. Use when widening prompt range, escaping single-discipline blind spots, or structuring multi-discipline or adversarial agent passes.
+description: Widen a draft prompt across outside disciplines. Use only when asked to push or widen a prompt's range.
 ---
 
 # Push Prompt Range
 
-Widen a prompt beyond its default discipline by stripping deliverable nouns into verbs, recruiting outside production and adversarial disciplines, and encoding their real working methods—never persona roleplay. Run in a single pass once the starting task is clear.
+Widen a prompt beyond its default discipline by reframing the job into verbs, locking its `floor`, recruiting outside craft techniques and adversarial checks without roleplay, and packaging them into separate build, red-team, and revision passes.
 
-## 1. Replace deliverable nouns with verbs
+## 1. Check fit, reframe the job, and lock the `floor`
 
-Take the draft prompt or task from the user's message or current conversation. Ask one concise clarifying question only if the task is missing; otherwise proceed directly.
+Take the draft prompt or task from the user's message or current conversation. Ask one concise clarifying question only if the task itself is missing.
 
-Rewrite the deliverable noun ("a QBR deck", "a landing page", "a migration plan") as the **concrete verbs, audience, and constraints** it must achieve (for example: *"get busy people to believe a story about cause and effect, and decide under uncertainty, in 30 minutes"*).
+**Check fit first:** Widening range fits multi-dimensional or high-stakes tasks where outside craft and independent scrutiny both pay off. If the task is narrow deterministic work (a single-file bug fix, a mechanical transform), trivial and easily reversible, or pure taste-driven work where outside analytical machinery harms the artifact, explain why in two lines, redirect (`push-prompt-depth`, `push-prompt-altitude`, or keeping the prompt lean), and stop.
 
-*Completion criterion:* the verb reframe contains no deliverable artifact noun and names the actual human or system shift plus its tightest constraint.
+Rewrite deliverable nouns ("a QBR deck", "a migration plan") as the concrete **verbs, audience, and human or system shift** required. When the draft is already verb-framed, sharpen the verb and tightest constraint directly instead of inventing a noun to strip.
 
-## 2. Assemble the crew
+Lock the **`floor`**: fixed external constraints (medium, deadline, length or slide cap, audience, required deliverables) and essential default-domain competence that widening range must preserve intact.
 
-Treat the stakes as decisive and select **3–5 distinct outside disciplines** opened up by the verb reframe, split across two roles:
+**Confirm ambiguous reframes:** If the draft is already concrete, proceed directly. If reframing required inventing a missing goal, audience, or constraint, show the one-sentence reframe and `floor`, and ask *"Does this look right?"* before continuing.
 
-- **Production / craft disciplines (2–3):** fields whose working methods directly elevate clarity, evidence, structure, or medium (e.g., investigative journalist, editor, statistician, information architect, motion or audio designer).
-- **Adversarial / red-team disciplines (1–2):** fields trained to uncover weak premises, hidden incentives, or failure modes (e.g., short seller, forensic accountant, incident investigator, QA breaker).
+*Completion criterion:* poor fits stop early with a redirect; otherwise the verb-framed job and `floor` are stated, and any invented reframe is confirmed before continuing.
 
-Omit any discipline that merely duplicates the default field already implied by the prompt.
+## 2. Select distinct outside disciplines
 
-*Completion criterion:* every chosen discipline maps to a specific verb or risk from Step 1 and brings a lens absent from the original prompt.
+Derive every discipline fresh from Step 1's verbs, desired shift, and key risks so default clichés never get transplanted across unrelated domains.
 
-## 3. Extract concrete methods (zero roleplay)
+Pick **2–4 distinct outside disciplines** split across two roles:
+- **Craft / production (1–3):** fields with established techniques, working processes, structures, or tools/mediums that directly elevate how the prompt builds, designs, frames, or solves the work.
+- **Adversarial / red-team (1–2):** fields with established checks that stress-test premises, expose hidden incentives, or break the artifact under edge conditions.
 
-For each discipline, translate it into **what that practitioner actually does**—specific research steps, evidence checks, tools, software, or failure tests—instead of voice or persona cosplay (*"run a short-seller diligence check: test whether growth depends on cherry-picked cohorts, timing shifts, or one-off channels"*, never *"write in the voice of a skeptical short seller"*).
+Keep only disciplines whose working methods materially change how the work is built or tested, without overlapping each other. Keep core default-domain competence explicitly inside the `floor` rather than dropping it or smuggling it in unattributed.
 
-Note any external tools, software, or data connectors those methods require.
+*Completion criterion:* every chosen discipline maps to a distinct verb, craft need, or risk from Step 1, brings non-overlapping techniques or checks, and leaves core `floor` competence accounted for.
 
-*Completion criterion:* every entry specifies concrete actions or checks that would still make complete sense if the job title were deleted.
+## 3. Specify concrete methods, tie-breakers, and fallbacks
 
-## 4. Package as a prompt or multi-pass plan
+Translate each discipline into an executable working method—real techniques, tools, and tests, never persona voice—specifying three parts:
+1. **Starting material or tools:** the primary inputs, medium, or domain software the practitioner actually works with.
+2. **Working technique or test:** the concrete building process, structuring move, transformation, calculation, or stress test to execute.
+3. **Concrete output or check:** the tangible artifact, structural change, evidence output, or pass/fail criterion produced.
 
-Choose the execution shape that keeps scrutiny honest:
-- **Single upgraded prompt** when the production methods compose cleanly in one pass.
-- **Multi-pass / subagent prompt set** (build pass + independent adversarial red-team pass, or parallel specialist passes + synthesis) when red-team checks would be diluted by sharing context with the author pass.
+**Resolve method collisions:** Whenever two recruited methods pull in opposite directions (such as completeness vs. length cap, strict spec vs. backwards compatibility, or banning estimates vs. forward scenarios), write an explicit **priority rule or tie-breaker**.
 
-Write the **ready-to-run prompt(s)** encoding the verb-framed goal and the concrete methods directly. Put any required tools or data prerequisites in a short **Before you run** list above the prompt(s).
+**Guard prerequisites:** List required tools, connectors, or datasets (marking required vs. optional), and encode a **fallback & disclosure rule** inside the prompt: work from supplied inputs, flag any missing inputs or unrun checks explicitly, and never fabricate results for checks that could not run.
 
-*Completion criterion:* every selected method from Step 3 is operationalized as concrete work inside the prompt(s), with zero persona-voice instructions.
+*Completion criterion:* every method specifies starting material or tools, working technique or test, and concrete output or check that remain executable if the discipline title is deleted; every method conflict has a tie-breaker; every external prerequisite has a fallback rule.
+
+## 4. Package into separate passes
+
+Package the work as **separate passes**—Pass A builds, Pass B red-teams in a fresh context, Pass C revises (or parallel specialist passes into a synthesis pass when craft methods are heavy and independent). Separate passes keep scrutiny honest, since single-pass self-critique tends to soften findings or contradict itself. Apply four rules across the passes:
+
+- **Keep the red-team pass blind to author reasoning:** Give Pass B only the raw inputs and Pass A's claims or artifact—never Pass A's rationale or justifications.
+- **Match inputs to outputs:** Make sure every artifact, list, ID, or time window a later pass asks for is explicitly produced by an earlier pass under the same name, and keep anything marked optional truly optional.
+- **Answer every finding explicitly:** In the revision pass, every red-team finding must be fixed (showing what changed), disproved with primary evidence, or carried forward in an open-risks section—never silently dropped or softened away.
+- **Keep each pass bounded:** Set a clear scope and length limit per pass so it stays practical to run. For large artifacts, have the revision pass output targeted edits plus a short decision log instead of rewriting the whole document from scratch.
+
+Put any required or optional tools and data access in a short **Before You Run** list above the prompts.
+
+*Completion criterion:* every method, `floor` rule, tie-breaker, and fallback from Steps 1–3 is built directly into the prompts; every handoff between passes lines up; no persona-voice instructions appear.
 
 ## Output format
 
-Deliver one scannable response:
-- **Verb Reframe:** original noun → verb/audience/constraint framing.
-- **Crew & Methods:** grouped into **Production** and **Adversarial / Red-Team**, each with the discipline and its concrete runnable method (plus any tool/data needs).
-- **Before You Run** *(omit if none)*: tools or data access prerequisites.
-- **Rewritten Prompt(s):** single ready-to-run prompt or labeled multi-pass / subagent prompts.
+Once fit and reframing are confirmed, deliver one scannable response:
+- **Job & `Floor`:** verb reframe plus preserved `floor` constraints and core craft.
+- **Crew & Methods:** grouped into **Craft / Production** and **Adversarial / Red-Team**, each with starting material/tools, working technique or test, and concrete output or check, plus **Tie-breakers** and **Fallback rule**.
+- **Before You Run** *(omit if none)*: required vs. optional tools or data prerequisites.
+- **Rewritten Prompts:** labeled multi-pass / subagent prompts ready to run.
 
 ## Basis
 

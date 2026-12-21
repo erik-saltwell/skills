@@ -53,7 +53,7 @@ scripts/
 - [`make-prompt-unreasonable`](skills/prompting/make-prompt-unreasonable/SKILL.md) — Interview for the true goal, run `clarify-meaning`, and iteratively workshop a concrete unreasonable problem reframe with inviolable floor invariants.
 - [`push-prompt-altitude`](skills/prompting/push-prompt-altitude/SKILL.md) — Walk a draft prompt up an abstraction ladder from executing an artifact to driving downstream decisions or a durable workflow.
 - [`push-prompt-depth`](skills/prompting/push-prompt-depth/SKILL.md) — Make a draft prompt deeper rather than bigger with expert methods, rawest source material, real instruments, and an external runnable judge.
-- [`push-prompt-range`](skills/prompting/push-prompt-range/SKILL.md) — Strip deliverable nouns into verbs, recruit production and red-team outside disciplines, and encode their concrete methods without roleplay.
+- [`push-prompt-range`](skills/prompting/push-prompt-range/SKILL.md) — Check fit, reframe into verbs while locking the floor, recruit outside craft and red-team methods without roleplay, and package bounded separate passes.
 - [`triangle-test`](skills/prompting/triangle-test/SKILL.md) — User-invoked blind headless triangle test (`claude`, `codex`, `agy`) for verifying whether a prompt or skill edit produces a perceptible, better behavioral change above run-to-run noise.
 
 ### `session-steering/`
